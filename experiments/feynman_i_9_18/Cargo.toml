@@ -1,0 +1,29 @@
+[package]
+name = "feynman-i-9-18"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "End-to-end CPU regression experiment on Feynman I.9.18, built on AxonML"
+
+# Its own workspace: the framework's workspace, lockfile and CI stay untouched.
+[workspace]
+
+[dependencies]
+axonml-autograd = { path = "../../crates/axonml-autograd" }
+axonml-data = { path = "../../crates/axonml-data" }
+axonml-nn = { path = "../../crates/axonml-nn" }
+axonml-optim = { path = "../../crates/axonml-optim" }
+axonml-serialize = { path = "../../crates/axonml-serialize" }
+axonml-tensor = { path = "../../crates/axonml-tensor" }
+axonml-train = { path = "../../crates/axonml-train" }
+chrono = "0.4"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+rayon = "1"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

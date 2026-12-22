@@ -1,0 +1,8 @@
+# The repository root ignores *.json and *.csv; run folders must still be committed.
+!runs/
+!runs/**
+
+# Rebuilt by tools/fetch_dataset.py (about 19 MB); never commit the raw download.
+/dataset/raw/
+/dataset/*.csv
+__pycache__/
