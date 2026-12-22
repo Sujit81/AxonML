@@ -84,7 +84,8 @@ def compare(runs: list[Path]) -> None:
     for key in configs[0]:
         values = [c.get(key) for c in configs]
         # Always shown: the model is budget-limited, so metrics need these.
-        if key in ("epochs", "batch", "lr") or len({json.dumps(v) for v in values}) > 1:
+        differs = key != "objective" and len({json.dumps(v) for v in values}) > 1
+        if key in ("epochs", "batch", "lr") or differs:
             shown = [f"{v:.4g}" if isinstance(v, float) else str(v) for v in values]
             rows.append((key, shown))
 

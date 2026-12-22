@@ -1,0 +1,149 @@
+{
+ "run": "115213-baseline-i2s2",
+ "status": "completed",
+ "objective": "Baseline with the decided Phase One settings, seed 2 of 3: check the acceptance targets and measure seed-to-seed spread.",
+ "run_config": {
+  "code_revision": "8ab587a0a65f1b8ab9a4a561026768c7b1b97678",
+  "config": {
+   "batch": 128,
+   "beta1": 0.8999999761581421,
+   "beta2": 0.9900000095367432,
+   "clip_norm": 1.0,
+   "data": "dataset/feynman_i_9_18.csv",
+   "epochs": 200,
+   "eps": 9.99999993922529e-09,
+   "eval_batch": 2048,
+   "hidden_layers": 8,
+   "init_seed": 2,
+   "lr": 0.0010000000474974513,
+   "objective": "Baseline with the decided Phase One settings, seed 2 of 3: check the acceptance targets and measure seed-to-seed spread.",
+   "patience": 0,
+   "queue_depth": 4,
+   "runs_dir": "runs",
+   "shuffle_seed": 2,
+   "split_seed": 20261220,
+   "tag": "baseline",
+   "test_rows": 10000,
+   "threads": 4,
+   "train_rows": 80000,
+   "val_rows": 10000,
+   "warmup_steps": 500,
+   "weight_decay": 0.009999999776482582,
+   "width": 48
+  },
+  "data_sha256": "f7177308f302b58b3ea8cef1ec89fd61a471f8c17c1d7d19d12b1697981ec944",
+  "detected_cores": 4,
+  "framework": "AxonML",
+  "input_shape": [
+   9
+  ],
+  "max_steps": 125000,
+  "objective": "Baseline with the decided Phase One settings, seed 2 of 3: check the acceptance targets and measure seed-to-seed spread.",
+  "parameter_count": 16993,
+  "patience": 40,
+  "scaler": {
+   "features": 9,
+   "ln_y_max": 0.642503268051214,
+   "ln_y_min": -2.860394735070214,
+   "x_max": [
+    1.9999950263303012,
+    1.9999987893341538,
+    1.9999835089379872,
+    3.999996892479132,
+    1.9999978636861098,
+    3.999973690641884,
+    1.999968522603136,
+    3.9999804981543043,
+    1.9999802385275742
+   ],
+   "x_min": [
+    1.0000063089937425,
+    1.0000073054612582,
+    1.000017221788459,
+    3.000026402775021,
+    1.0000101265660388,
+    3.0000034251363807,
+    1.0000063437419437,
+    3.0000013351795864,
+    1.000005442659567
+   ]
+  },
+  "steps_per_epoch": 625,
+  "train_mean_y": 0.28587009713805844,
+  "y_unit": "y_units (dimensionless)"
+ },
+ "epochs_logged": 200,
+ "seconds": 464.899493289,
+ "final": {
+  "acceptance": {
+   "good_at_200_epochs": true,
+   "objective_met": true,
+   "test_val_mae_ratio": 1.0051189943479222,
+   "test_val_mae_ratio_ok": true,
+   "val_train_mae_ratio": 1.0068678873022086,
+   "val_train_mae_ratio_ok": true
+  },
+  "base_lr": 0.0010000000474974513,
+  "batch": 128,
+  "best_epoch": 200,
+  "epochs_run": 200,
+  "steps": 125000,
+  "stop_reason": "max_epochs",
+  "test": {
+   "mae": 4.19380937786004e-05,
+   "mae_over_mean_predictor": 0.00044164590110393935,
+   "mape": 0.014241301954104784,
+   "max_abs_error": 0.0019357249010262256,
+   "mse_scaled": 1.32112662242774e-08,
+   "r2": 0.9999996660205118,
+   "rmse": 7.19166869486153e-05
+  },
+  "train": {
+   "mae": 4.143990169221383e-05,
+   "mae_over_mean_predictor": 0.0004387032658264317,
+   "mape": 0.014178689219644394,
+   "max_abs_error": 0.008159353996878504,
+   "mse_scaled": 1.2895632123873649e-08,
+   "r2": 0.9999996108964075,
+   "rmse": 7.673601792108514e-05
+  },
+  "val": {
+   "mae": 4.1724506266850554e-05,
+   "mae_over_mean_predictor": 0.00044205383461943956,
+   "mape": 0.014434979686791305,
+   "max_abs_error": 0.0019387503629584302,
+   "mse_scaled": 1.3527848481246479e-08,
+   "r2": 0.9999996606674432,
+   "rmse": 7.187650671203479e-05
+  }
+ },
+ "best_epoch": {
+  "epoch": 200,
+  "lr": 0.0,
+  "train": {
+   "mae": 4.143990169221383e-05,
+   "mae_over_mean_predictor": 0.0004387032658264317,
+   "mape": 0.014178689219644394,
+   "max_abs_error": 0.008159353996878504,
+   "mse_scaled": 1.2895632123873649e-08,
+   "r2": 0.9999996108964075,
+   "rmse": 7.673601792108514e-05
+  },
+  "val": {
+   "mae": 4.1724506266850554e-05,
+   "mae_over_mean_predictor": 0.00044205383461943956,
+   "mape": 0.014434979686791305,
+   "max_abs_error": 0.0019387503629584302,
+   "mse_scaled": 1.3527848481246479e-08,
+   "r2": 0.9999996606674432,
+   "rmse": 7.187650671203479e-05
+  },
+  "gap_mae": 2.846045746367245e-07
+ },
+ "grad": {
+  "norm_mean_first_epoch": 0.042459279059991244,
+  "norm_mean_last_epoch": 2.795396271831123e-05,
+  "norm_max": 0.3566732704639435,
+  "clipped_fraction_mean": 0.0
+ }
+}
