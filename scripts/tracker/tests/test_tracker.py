@@ -322,6 +322,41 @@ class Reading(Case):
 
 
 @unittest.skipUnless(FORMAT_MD.exists(), "FORMAT.md is not here")
+class Workflow(Case):
+    RES = {"title": "why", "status": "ready", "date": "2026-01-02", "question": "q",
+           "findings": ["f"], "recommend": "r", "doc": "src/a.rs"}
+    REV = {"title": "round one", "status": "changes", "date": "2026-01-02", "round": 1,
+           "findings": ["src/a.rs:2 wrong"], "checked": "ran the tests"}
+
+    def test_brief_shows_the_stage_of_work_in_progress(self):
+        self.add("t", TASK, status="doing")
+        self.assertNotIn("in progress", self.ok("brief"))
+        self.ok("set", "T-001", "stage=review")
+        self.assertIn("T-001 stage review", self.ok("brief"))
+
+    def test_a_finished_task_must_not_keep_its_stage(self):
+        self.add("t", TASK, status="doing", stage="code")
+        self.refused("set", "T-001", "status=done", "proof=p", says="clear the stage")
+        self.ok("set", "T-001", "status=done", "proof=p", "stage=")
+
+    def test_research_and_reviews_link_to_the_work(self):
+        self.add("t", TASK)
+        self.add("res", self.RES, links={"studies": ["T-001"]})
+        self.add("rev", self.REV, links={"reviews": ["T-001"]})
+        shown = self.ok("show", "T-001")
+        self.assertIn("RES-001", shown)
+        self.assertIn("REV-001", shown)
+
+    def test_research_needs_its_document(self):
+        self.refused("add", "res", "--stdin", stdin=json.dumps({**self.RES, "doc": "docs/none.md"}),
+                     says="no such document")
+
+    def test_asking_for_changes_needs_findings(self):
+        self.refused("add", "rev", "--stdin",
+                     stdin=json.dumps({k: v for k, v in self.REV.items() if k != "findings"}),
+                     says="needs findings")
+
+
 class Format(unittest.TestCase):
     """FORMAT.md is written by hand, so check that it still agrees with the schema."""
 

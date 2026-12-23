@@ -63,11 +63,14 @@ can be given by its hash and an area by its name.
 | `CODEMAP.json` | `AREA` | Where does something live? What uses it? |
 | `RUNBOOK.json` | `CMD` | Which commands work, and when were they last run? |
 | `EXPERIMENTS.json` | `EXP` | What was measured, and what were the numbers? |
+| `RESEARCH.json` | `RES` | What was found out before building, and where is the document? |
+| `REVIEWS.json` | `REV` | What did each review find, and how was it resolved? |
 
 The first five were asked for. The last three were added because each replaces
 repeated reading: the code map replaces directory listings and crate headers, the
 runbook replaces CI files and READMEs, and the experiments file replaces a report
-file per run.
+file per run. Research and reviews were added with the agent workflow, so that the
+same thing is not investigated or argued twice (see `AGENTS.md`).
 
 ## 3. Rules shared by all files
 
@@ -138,6 +141,8 @@ the right place.
 | `supersedes` | `superseded_by` | DEC | DEC | replaces the older decision |
 | `checked_by` | `checks` | T, REQ, MS, DEF | CMD | the command that proves it |
 | `evidence` | `evidence_for` | all but C, AREA | C, EXP, CMD, ST | what shows that it is so |
+| `studies` | `studied_by` | RES | T, DEF | research for that work |
+| `reviews` | `reviewed_by` | REV | T, DEF, C | review of that work |
 | `about` | `logged_in` | ST, RISK, DEC, C, CMD | REQ, MS, T, DEF, DEC, EXP, AREA, RISK | concerns that record |
 | `uses` | `used_by` | AREA | AREA | code dependency |
 | `related` | `related` | any | any | worth reading together |
@@ -208,6 +213,7 @@ information with the length limit of each field.
 | `priority`* | `p0` (most urgent) `p1` `p2` `p3` |
 | `size` | `S` under a day, `M` days, `L` weeks |
 | `area` | the `AREA` it concerns |
+| `stage` | workflow stage while it is being worked on: `research` `approval` `code` `review` `record`; cleared when finished |
 | `accept`* | list: checkable acceptance criteria |
 | `proof` `note` `closed` | evidence as text or path; remarks; date, set by the tool |
 
@@ -334,6 +340,32 @@ Only a command that was really run is `verified`.
 `question`*, `setup`* (enough to repeat it), `code` (revision), `path` (raw output),
 `result`, `caveat`, `runs` (list of objects, all with the same keys; `show` prints
 them as a table).
+
+### RES: research (`RESEARCH.json`)
+
+`title`*, `status`* (`draft` `ready` `approved`; final: `superseded`), `date`*,
+`question`*, `findings`* (list, one fact each), `recommend`*, `doc`* (path of the
+analysis document, which must exist), `note`, `closed`. The record is the summary;
+the reasoning stays in the document. Link it with `studies`.
+
+```json
+"RES-001": {
+ "title": "Why mse_loss accepts mismatched shapes",
+ "status": "ready",
+ "date": "2026-01-31",
+ "question": "Where do the shapes broadcast, and who relies on it?",
+ "findings": ["mse_loss subtracts without comparing shapes"],
+ "recommend": "Reject mismatched shapes",
+ "doc": "docs/analysis/T-012-mse-shapes.md"
+}
+```
+
+### REV: review round (`REVIEWS.json`)
+
+`title`*, `status`* (`changes` `escalated`; final: `passed`), `date`*, `round`*
+(1 for the first), `findings` (list with `path:line`; required for `changes`),
+`checked`* (what was run or read), `resolution`, `note`, `closed`. One record per
+round. Link it with `reviews`.
 
 ## 7. Size rules
 

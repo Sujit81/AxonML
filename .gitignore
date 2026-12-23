@@ -114,8 +114,10 @@ papers/
 # Media artifacts (YouTube scripts, narration mp3s, etc.) — not project code
 media/
 
-# Claude Code session state
-.claude/
+# Claude Code session state; the agent definitions and their notes are shared
+.claude/*
+!.claude/agents/
+!.claude/agent-memory/
 
 estimation.csv
 

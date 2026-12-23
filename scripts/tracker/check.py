@@ -191,6 +191,12 @@ def validate(store: Store, files: bool = True) -> tuple[list[str], list[str]]:
                 err.append(f"{rid}: superseded and a supersedes link from the newer decision go together")
         if kind == "CMD" and status in ("verified", "failing") and not rec.get("checked"):
             err.append(f"{rid}: {status} needs a checked date")
+        if kind == "T" and rec.get("stage") and status in ("done", "dropped"):
+            err.append(f"{rid}: {status}, so clear the stage (stage=)")
+        if files and kind == "RES" and rec.get("doc") and source(str(rec["doc"])) is None:
+            err.append(f"{rid}: no such document: {rec['doc']}")
+        if kind == "REV" and status == "changes" and not rec.get("findings"):
+            err.append(f"{rid}: changes needs findings")
         if kind == "C":
             err += [f"{rid}: bad file entry {x!r}" for x in rec.get("files", []) if not FILE_RE.fullmatch(x)]
 

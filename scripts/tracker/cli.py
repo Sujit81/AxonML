@@ -123,6 +123,11 @@ def cmd_brief(store: Store, a, out: Out):
         out("worst defects:")
         out.capped([f" {i} {tag(store.items[i])} | {short(headline(store.items[i]), 90)}" for i in top], 7,
                    "ls def --severity critical,high")
+    active = [i for i, r in store.of("T") if r.get("stage") and store.open(i)]
+    if active:
+        out("in progress (resume here):")
+        out.capped([f" {i} stage {store.items[i]['stage']} | {short(headline(store.items[i]), 80)}" for i in active],
+                   5, "ls t --where stage=research,approval,code,review,record")
     pending = [i for i, r in store.of("DEC") if r["status"] == "pending"]
     if pending:
         out("waiting for the user:")
@@ -274,7 +279,7 @@ def _select(store: Store, a) -> tuple[list[str], int]:
     area = resolve(store, a.area) if a.area else None
     group = resolve(store, a.milestone) if a.milestone else None
     ids, hidden = [], 0
-    show_closed = a.all or kind in ("DEC", "EXP") or any(k == "status" for k, _ in want)
+    show_closed = a.all or kind in ("DEC", "EXP", "REV") or any(k == "status" for k, _ in want)
     for rid, rec in store.of(kind):
         if any(value(rec.get(k, "")) not in v.split(",") for k, v in want):
             continue
