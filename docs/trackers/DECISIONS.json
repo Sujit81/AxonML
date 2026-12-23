@@ -209,6 +209,18 @@
  "options": ["Exclude it: one line in docs/_config.yml", "Publish it"],
  "recommend": "Exclude it. The repository is public anyway, but an internal list does not belong on the documentation site.",
  "links": {"about": ["AREA-docs"]}
+},
+"DEC-018": {
+ "title": "Keep the full commit history in the ledger",
+ "status": "accepted",
+ "by": "agent",
+ "asked": "no",
+ "date": "2026-12-23",
+ "context": "The clone was shallow, so the ledger first held 56 of 346 commits; the request asked for commit details in full.",
+ "decision": "Fetched the whole history and recorded every commit.",
+ "alternatives": ["Keep only the latest commits: smaller file, but older files would show no history"],
+ "consequences": "LEDGER.json is about 600 KB; queries go through the CLI, so agent output stays small.",
+ "links": {"evidence": ["C-350560e"]}
 }
 }
 }

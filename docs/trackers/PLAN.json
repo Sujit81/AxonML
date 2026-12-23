@@ -739,13 +739,15 @@
 },
 "T-054": {
  "title": "Correct the four wrong passages in perf_knobs.md",
- "status": "proposed",
+ "status": "done",
  "aspect": "docs",
  "priority": "p1",
  "size": "S",
  "area": "AREA-notes",
  "accept": ["text agrees with the defects it mentions", "measured Linear cost added"],
- "links": {"part_of": ["MS-008"], "fixes": ["DEF-058"], "implements": ["REQ-013"]}
+ "proof": "mydoc/perf_knobs.md sections 9.4, 9.5, 10.2, 11, 15.1 corrected in commit 350560e",
+ "closed": "2026-12-23",
+ "links": {"part_of": ["MS-008"], "fixes": ["DEF-058"], "implements": ["REQ-013"], "evidence": ["C-350560e"]}
 },
 "T-055": {
  "title": "Correct wrong comments and the contribution guide",

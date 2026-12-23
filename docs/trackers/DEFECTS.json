@@ -942,7 +942,7 @@
 },
 "DEF-058": {
  "title": "mydoc/perf_knobs.md contradicts the code in four places",
- "status": "open",
+ "status": "fixed",
  "severity": "low",
  "kind": "docs",
  "area": "AREA-notes",
@@ -951,7 +951,9 @@
  "proof": "9.5 says max and argmax are downloaded; they panic. 10.2 limits the Qwen3 gradient loss to the GPU; the CPU has it too. 9.4 repeats the 2048-token limit. 11 says QuantizedLinear is wrong; it panics.",
  "impact": "Readers get the wrong picture of these four defects.",
  "fix": "Correct the four passages, and add the measured cost of Linear to 15.1.",
- "found": "2026-12-23"
+ "found": "2026-12-23",
+ "closed": "2026-12-23",
+ "links": {"fixed_in": ["C-350560e"]}
 },
 "DEF-059": {
  "title": "Contribution guide, cargo config and Linear docs contain false statements",

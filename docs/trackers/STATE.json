@@ -79,6 +79,12 @@
  "kind": "process",
  "text": "Trackers and their command line built. No library code changed.",
  "links": {"evidence": ["CMD-011", "CMD-012"], "about": ["MS-010", "AREA-trackers"]}
+},
+"ST-010": {
+ "date": "2026-12-23",
+ "kind": "docs",
+ "text": "Four wrong passages in mydoc/perf_knobs.md corrected (DEF-058 fixed). Ledger now holds the full history.",
+ "links": {"evidence": ["C-350560e"]}
 }
 }
 }
