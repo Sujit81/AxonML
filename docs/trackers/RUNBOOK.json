@@ -1,0 +1,173 @@
+{
+"format": "tracker/1",
+"file": "RUNBOOK",
+"about": "Commands with the date and result of their last run",
+"items": {
+"CMD-001": {
+ "title": "Type-check the workspace",
+ "kind": "gate",
+ "run": "cargo check --workspace --locked",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "no errors, no warnings",
+ "took": "78 s, 4 cores",
+ "ci": "ci.yml check"
+},
+"CMD-002": {
+ "title": "Lint",
+ "kind": "gate",
+ "run": "cargo clippy --workspace --locked -- -D warnings -D clippy::undocumented_unsafe_blocks",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "no warnings",
+ "took": "16 s after a check",
+ "ci": "ci.yml clippy"
+},
+"CMD-003": {
+ "title": "Formatting",
+ "kind": "gate",
+ "run": "cargo fmt --all -- --check",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "no differences",
+ "took": "2 s",
+ "ci": "ci.yml fmt"
+},
+"CMD-004": {
+ "title": "CUDA launches match kernel signatures",
+ "kind": "gate",
+ "run": "python3 tools/check_launches.py",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "198 launches verified",
+ "took": "1 s",
+ "ci": "ci.yml check"
+},
+"CMD-005": {
+ "title": "All workspace tests",
+ "kind": "gate",
+ "run": "cargo test --workspace --locked --no-fail-fast",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "1717 passed, 0 failed, 44 ignored",
+ "note": "CI runs the same tests with nextest, see CMD-006."
+},
+"CMD-006": {
+ "title": "All workspace tests, as CI runs them",
+ "kind": "gate",
+ "run": "cargo nextest run --workspace --retries 2 -E 'not test(coco_bench)'",
+ "status": "unverified",
+ "ci": "ci.yml test",
+ "note": "cargo-nextest was not installed here. Retries hide flaky tests."
+},
+"CMD-007": {
+ "title": "Type-check the GPU backends",
+ "kind": "gate",
+ "run": "cargo check --workspace --features axonml-core/vulkan,axonml-core/wgpu,axonml-distributed/nccl,axonml-core/cuda,axonml-subbit/cuda",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "no errors",
+ "took": "18 s after the plain check",
+ "ci": "ci.yml check",
+ "note": "Needs no GPU: it only compiles."
+},
+"CMD-008": {
+ "title": "Core and tensor build without std",
+ "kind": "gate",
+ "run": "cargo check -p axonml-core -p axonml-tensor --no-default-features --target thumbv7em-none-eabihf",
+ "status": "unverified",
+ "ci": "ci.yml check",
+ "note": "Needs: rustup target add thumbv7em-none-eabihf"
+},
+"CMD-009": {
+ "title": "API documentation builds",
+ "kind": "gate",
+ "run": "cargo doc --workspace --no-deps --document-private-items",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "builds; 54 warnings in 8 crates",
+ "took": "14 s after a check",
+ "ci": "ci.yml docs",
+ "note": "CI does not treat the warnings as errors."
+},
+"CMD-010": {
+ "title": "Tests of the Feynman experiment",
+ "kind": "gate",
+ "run": "cargo test --release",
+ "cwd": "experiments/feynman_i_9_18",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "11 passed",
+ "took": "43 s, build included, crates already downloaded",
+ "note": "Not covered by CI: the experiment is its own workspace.",
+ "links": {"about": ["AREA-feynman"]}
+},
+"CMD-011": {
+ "title": "Tests of the tracker tool",
+ "kind": "gate",
+ "run": "python3 -m unittest discover -s scripts/tracker/tests",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "35 passed",
+ "took": "2 s",
+ "note": "Not covered by CI.",
+ "links": {"about": ["AREA-trackers"]}
+},
+"CMD-012": {
+ "title": "Tracker files are valid",
+ "kind": "gate",
+ "run": "scripts/trk.py validate",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "ok, 0 errors",
+ "took": "under 1 s",
+ "note": "Not covered by CI. Run before every commit.",
+ "links": {"about": ["AREA-trackers"]}
+},
+"CMD-013": {
+ "title": "Fetch the Feynman dataset",
+ "kind": "data",
+ "run": "python3 tools/fetch_dataset.py",
+ "cwd": "experiments/feynman_i_9_18",
+ "status": "unverified",
+ "note": "Downloads Zenodo record 21390410 and checks its sha256. Last used 2026-12-22, before this file existed.",
+ "links": {"about": ["AREA-feynman"]}
+},
+"CMD-014": {
+ "title": "Train the Feynman model",
+ "kind": "run",
+ "run": "cargo run --release -- train --objective \"what this run is meant to show\"",
+ "cwd": "experiments/feynman_i_9_18",
+ "status": "unverified",
+ "took": "7 to 10 min for 200 epochs, about 20 min for 400, on 4 cores",
+ "note": "Any setting of src/config.rs works as --name value. Commit no code while runs are in progress. The recorded runs used it; not repeated for this file.",
+ "links": {"about": ["AREA-feynman"]}
+},
+"CMD-015": {
+ "title": "Predict with a trained Feynman model",
+ "kind": "run",
+ "run": "cargo run --release -- infer runs/DATE/RUN_ID/best.ckpt 1.5 1.5 1.5 3.5 1.5 3.5 1.5 3.5 1.5",
+ "cwd": "experiments/feynman_i_9_18",
+ "status": "unverified",
+ "links": {"about": ["AREA-feynman"]}
+},
+"CMD-016": {
+ "title": "Compare two Feynman runs",
+ "kind": "tool",
+ "run": "python3 tools/extract_run_log.py compare runs/DATE/RUN_A runs/DATE/RUN_B",
+ "cwd": "experiments/feynman_i_9_18",
+ "status": "unverified",
+ "links": {"about": ["AREA-feynman"]}
+},
+"CMD-017": {
+ "title": "Build the axonml command-line tool",
+ "kind": "build",
+ "run": "cargo build -p axonml-cli --locked",
+ "status": "verified",
+ "checked": "2026-12-23",
+ "result": "builds target/debug/axonml",
+ "note": "Built and used on 2026-12-23 to reproduce the quant defects.",
+ "links": {"about": ["AREA-cli"]}
+}
+}
+}

@@ -1,0 +1,341 @@
+{
+"format": "tracker/1",
+"file": "CODEMAP",
+"about": "What lives where, and which part uses which",
+"items": {
+"AREA-audio": {
+ "title": "Audio",
+ "paths": ["crates/axonml-audio/"],
+ "purpose": "Mel spectrogram, MFCC, resampling, augmentation, synthetic datasets.",
+ "entry": ["crates/axonml-audio/src/transforms.rs transforms", "crates/axonml-audio/src/datasets.rs datasets"],
+ "size": "1.6k lines, 28 tests",
+ "links": {"uses": ["AREA-core", "AREA-data", "AREA-tensor"]}
+},
+"AREA-autograd": {
+ "title": "Automatic differentiation",
+ "paths": ["crates/axonml-autograd/"],
+ "purpose": "Variable (a tensor that records gradients), backward pass, no_grad, checkpointing, mixed precision.",
+ "entry": [
+  "crates/axonml-autograd/src/variable.rs the Variable type and its operations",
+  "crates/axonml-autograd/src/backward.rs the backward pass",
+  "crates/axonml-autograd/src/functions one backward rule per operation",
+  "crates/axonml-autograd/src/checkpoint.rs recompute instead of store",
+  "crates/axonml-autograd/src/amp.rs autocast"
+ ],
+ "size": "12.6k lines, 151 tests",
+ "links": {"uses": ["AREA-core", "AREA-tensor"]}
+},
+"AREA-ci": {
+ "title": "CI and release workflows",
+ "paths": [".github/"],
+ "purpose": "Checks, CodeQL, documentation site, crates.io publishing, release binaries.",
+ "entry": [".github/workflows/ci.yml checks on main and pull requests", ".github/workflows/publish.yml crates.io"],
+ "size": "5 workflows"
+},
+"AREA-cli": {
+ "title": "The axonml command",
+ "paths": ["crates/axonml-cli/"],
+ "purpose": "Command-line tool: new, train, eval, export, quant, bench, serve and more.",
+ "entry": [
+  "crates/axonml-cli/src/cli.rs all arguments",
+  "crates/axonml-cli/src/commands one file per command",
+  "crates/axonml-cli/src/config.rs training config file"
+ ],
+ "size": "21.1k lines, 114 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-data", "AREA-nn", "AREA-onnx", "AREA-optim", "AREA-quant", "AREA-serialize", "AREA-tensor", "AREA-tui", "AREA-vision"]}
+},
+"AREA-core": {
+ "title": "Devices, storage and compute kernels",
+ "paths": ["crates/axonml-core/"],
+ "purpose": "Device and DType enums, CPU/GPU storage with a pool, and the backends: CPU, CUDA, Vulkan, Metal, wgpu. Matrix multiply and GPU kernels live here.",
+ "entry": [
+  "crates/axonml-core/src/storage.rs CPU or GPU memory behind every tensor",
+  "crates/axonml-core/src/backends/cpu.rs CPU kernels and matrix multiply",
+  "crates/axonml-core/src/backends/cuda.rs CUDA kernels and launches",
+  "crates/axonml-core/src/backends/cuda_pool.rs GPU memory pool"
+ ],
+ "size": "22.4k lines, 97 tests"
+},
+"AREA-dashboard": {
+ "title": "Web interface",
+ "paths": ["crates/axonml-dashboard/"],
+ "purpose": "Leptos/WASM front end of the server.",
+ "entry": ["crates/axonml-dashboard/src/lib.rs routes", "crates/axonml-dashboard/src/pages pages"],
+ "size": "22.3k lines, 0 tests",
+ "note": "Has no tests; talks to the server over HTTP."
+},
+"AREA-data": {
+ "title": "Datasets and loading",
+ "paths": ["crates/axonml-data/"],
+ "purpose": "Dataset trait, DataLoader, samplers, transforms, background GPU prefetch.",
+ "entry": [
+  "crates/axonml-data/src/dataloader.rs DataLoader and GpuPrefetchIter",
+  "crates/axonml-data/src/sampler.rs samplers",
+  "crates/axonml-data/src/dataset.rs dataset types and random_split",
+  "crates/axonml-data/src/transforms.rs transforms"
+ ],
+ "size": "3.2k lines, 63 tests",
+ "links": {"uses": ["AREA-core", "AREA-tensor"]}
+},
+"AREA-distributed": {
+ "title": "Several devices",
+ "paths": ["crates/axonml-distributed/"],
+ "purpose": "Data parallel (DDP), sharded (FSDP) and pipeline training, collective operations, NCCL.",
+ "entry": [
+  "crates/axonml-distributed/src/ddp.rs DDP",
+  "crates/axonml-distributed/src/fsdp.rs FSDP",
+  "crates/axonml-distributed/src/comm.rs collectives",
+  "crates/axonml-distributed/src/nccl_backend.rs NCCL"
+ ],
+ "size": "4.8k lines, 90 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-nn", "AREA-optim", "AREA-tensor"]}
+},
+"AREA-docs": {
+ "title": "Published documentation",
+ "paths": ["docs/"],
+ "purpose": "Jekyll site, published to GitHub Pages when main changes.",
+ "entry": ["docs/index.md front page", "docs/training.md training guide", "docs/_config.yml site settings"],
+ "size": "about 20 pages"
+},
+"AREA-feynman": {
+ "title": "Experiment: Feynman I.9.18",
+ "paths": ["experiments/feynman_i_9_18/"],
+ "purpose": "End-to-end CPU regression on AxonML: data, training, checkpoints, inference, committed runs. Its own Cargo workspace.",
+ "entry": [
+  "experiments/feynman_i_9_18/README.md how to run it, and results",
+  "experiments/feynman_i_9_18/src/train.rs training loop",
+  "experiments/feynman_i_9_18/src/parallel.rs splits a batch over cores",
+  "experiments/feynman_i_9_18/src/config.rs every setting"
+ ],
+ "size": "11 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-data", "AREA-nn", "AREA-optim", "AREA-serialize", "AREA-tensor", "AREA-train"]}
+},
+"AREA-fusion": {
+ "title": "Fusion patterns",
+ "paths": ["crates/axonml-fusion/"],
+ "purpose": "Detects operation patterns that could be fused; FusedLinear and FusedElementwise. Nothing outside the crate uses its optimizer.",
+ "entry": ["crates/axonml-fusion/src/optimizer.rs optimizer", "crates/axonml-fusion/src/patterns.rs patterns"],
+ "size": "1.5k lines, 30 tests",
+ "links": {"uses": ["AREA-core", "AREA-tensor"]}
+},
+"AREA-jit": {
+ "title": "JIT compiler",
+ "paths": ["crates/axonml-jit/"],
+ "purpose": "Tracing, graph IR, optimizer passes, Cranelift code generation, GPU kernel fusion.",
+ "entry": [
+  "crates/axonml-jit/src/capture.rs capture a model's forward pass",
+  "crates/axonml-jit/src/optimize.rs passes",
+  "crates/axonml-jit/src/codegen.rs Cranelift",
+  "crates/axonml-jit/src/gpu_exec.rs fused GPU kernels"
+ ],
+ "size": "5.2k lines, 35 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-tensor"]}
+},
+"AREA-llm": {
+ "title": "Language models",
+ "paths": ["crates/axonml-llm/"],
+ "purpose": "GPT-2, LLaMA, Mistral, Phi, BERT, Mamba, Qwen3; attention, KV cache, generation, tokenizers, GGUF and Hugging Face loading.",
+ "entry": [
+  "crates/axonml-llm/src/llama.rs the most complete model",
+  "crates/axonml-llm/src/qwen3.rs Qwen3 with LoRA",
+  "crates/axonml-llm/src/attention.rs attention and KVCache",
+  "crates/axonml-llm/src/generation.rs sampling",
+  "crates/axonml-llm/src/gguf_loader.rs GGUF import"
+ ],
+ "size": "13.2k lines, 97 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-nn", "AREA-optim", "AREA-tensor"]}
+},
+"AREA-nn": {
+ "title": "Layers and losses",
+ "paths": ["crates/axonml-nn/"],
+ "purpose": "Module trait, Parameter, layers (linear, conv, norm, attention, recurrent, transformer), activations, losses, initializers.",
+ "entry": [
+  "crates/axonml-nn/src/module.rs the Module trait",
+  "crates/axonml-nn/src/layers/linear.rs Linear, with LoRA",
+  "crates/axonml-nn/src/loss.rs loss functions",
+  "crates/axonml-nn/src/init.rs weight initializers"
+ ],
+ "size": "15.9k lines, 243 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-tensor"]}
+},
+"AREA-notes": {
+ "title": "Study notes",
+ "paths": ["mydoc/"],
+ "purpose": "Explanations written for this fork: performance settings, and a feed-forward network tutorial.",
+ "entry": ["mydoc/perf_knobs.md every performance setting", "mydoc/dl_tutorial.md network from data to inference"],
+ "size": "2 documents"
+},
+"AREA-onnx": {
+ "title": "ONNX",
+ "paths": ["crates/axonml-onnx/"],
+ "purpose": "Import, run and export ONNX models.",
+ "entry": [
+  "crates/axonml-onnx/src/parser.rs import",
+  "crates/axonml-onnx/src/operators.rs operators",
+  "crates/axonml-onnx/src/export.rs export"
+ ],
+ "size": "4.4k lines, 23 tests",
+ "links": {"uses": ["AREA-core", "AREA-nn", "AREA-serialize", "AREA-tensor"]}
+},
+"AREA-optim": {
+ "title": "Optimizers and schedules",
+ "paths": ["crates/axonml-optim/"],
+ "purpose": "SGD, Adam, AdamW, RMSprop, LAMB, gradient clipping, GradScaler, seven learning-rate schedules, training health monitor.",
+ "entry": [
+  "crates/axonml-optim/src/adam.rs Adam and AdamW",
+  "crates/axonml-optim/src/optimizer.rs Optimizer trait and clip_grad_norm",
+  "crates/axonml-optim/src/lr_scheduler.rs schedules"
+ ],
+ "size": "5.1k lines, 100 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-nn", "AREA-tensor"]}
+},
+"AREA-profile": {
+ "title": "Profiling",
+ "paths": ["crates/axonml-profile/"],
+ "purpose": "Timers, memory tracking, bottleneck reports.",
+ "entry": ["crates/axonml-profile/src/lib.rs Profiler", "crates/axonml-profile/src/bottleneck.rs analysis"],
+ "size": "2.6k lines, 27 tests",
+ "links": {"uses": ["AREA-core", "AREA-tensor"]}
+},
+"AREA-quant": {
+ "title": "Quantization",
+ "paths": ["crates/axonml-quant/"],
+ "purpose": "GGUF block formats, ternary (BitNet) weights, calibration, QuantizedLinear.",
+ "entry": [
+  "crates/axonml-quant/src/quantize.rs float to blocks",
+  "crates/axonml-quant/src/inference.rs QuantizedLinear",
+  "crates/axonml-quant/src/bitnet.rs ternary kernels"
+ ],
+ "size": "3.8k lines, 43 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-nn", "AREA-tensor"]}
+},
+"AREA-repo": {
+ "title": "Repository settings",
+ "paths": [
+  "Cargo.toml",
+  "Cargo.lock",
+  ".cargo/",
+  "rust-toolchain.toml",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  "CHANGELOG.md",
+  "README.md",
+  ".gitignore",
+  "clippy.toml"
+ ],
+ "purpose": "Workspace members, pinned toolchain, contribution and security policy, changelog.",
+ "entry": ["Cargo.toml workspace and versions", "CHANGELOG.md release notes"],
+ "size": "24 crates"
+},
+"AREA-serialize": {
+ "title": "Saving and loading",
+ "paths": ["crates/axonml-serialize/"],
+ "purpose": "StateDict, Checkpoint with training state, .axonml / JSON / SafeTensors formats, PyTorch key conversion.",
+ "entry": [
+  "crates/axonml-serialize/src/lib.rs save_model and load_model",
+  "crates/axonml-serialize/src/state_dict.rs StateDict",
+  "crates/axonml-serialize/src/checkpoint.rs Checkpoint"
+ ],
+ "size": "3.3k lines, 44 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-nn", "AREA-tensor"]}
+},
+"AREA-server": {
+ "title": "Web server",
+ "paths": ["crates/axonml-server/"],
+ "purpose": "REST and WebSocket API: accounts, training runs, notebooks, inference.",
+ "entry": [
+  "crates/axonml-server/src/main.rs start-up",
+  "crates/axonml-server/src/api routes",
+  "crates/axonml-server/src/auth accounts and tokens"
+ ],
+ "size": "21.3k lines, 152 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-nn", "AREA-serialize", "AREA-tensor"]}
+},
+"AREA-subbit": {
+ "title": "Sub-bit weights",
+ "paths": ["crates/axonml-subbit/"],
+ "purpose": "CUDA primitives for vector-quantized weights, expert routing and NVFP4.",
+ "entry": ["crates/axonml-subbit/src/lib.rs everything"],
+ "size": "5.0k lines, 0 tests",
+ "note": "One file. Has no tests.",
+ "links": {"uses": ["AREA-core", "AREA-tensor"]}
+},
+"AREA-tensor": {
+ "title": "Tensors",
+ "paths": ["crates/axonml-tensor/"],
+ "purpose": "Tensor<T>: shapes, views, broadcasting, matmul dispatch, reductions, fused CUDA operations. The crate every other one builds on.",
+ "entry": [
+  "crates/axonml-tensor/src/tensor.rs the Tensor type and CPU paths",
+  "crates/axonml-tensor/src/cuda_ops.rs GPU paths",
+  "crates/axonml-tensor/src/shape.rs broadcasting and strides"
+ ],
+ "size": "14.6k lines, 122 tests",
+ "links": {"uses": ["AREA-core"]}
+},
+"AREA-text": {
+ "title": "Text",
+ "paths": ["crates/axonml-text/"],
+ "purpose": "Tokenizers, vocabulary and text datasets.",
+ "entry": [
+  "crates/axonml-text/src/tokenizer.rs tokenizers",
+  "crates/axonml-text/src/vocab.rs vocabulary",
+  "crates/axonml-text/src/datasets datasets"
+ ],
+ "size": "1.8k lines, 39 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-data", "AREA-nn", "AREA-tensor"]}
+},
+"AREA-tools": {
+ "title": "Helper scripts",
+ "paths": ["tools/", "scripts/"],
+ "purpose": "Checks CUDA launches against kernel signatures, converts models, sets up the database, profiles CPU use.",
+ "entry": ["tools/check_launches.py kernel launch check"],
+ "size": "5 scripts"
+},
+"AREA-trackers": {
+ "title": "Project trackers",
+ "paths": ["docs/trackers/", "scripts/trk.py", "scripts/tracker/", "scripts/requirements.txt"],
+ "purpose": "These JSON files and the command line that reads and writes them.",
+ "entry": [
+  "docs/trackers/FORMAT.md the format",
+  "scripts/tracker/schema.py record types and relations",
+  "scripts/tracker/cli.py commands"
+ ],
+ "size": "stdlib Python only"
+},
+"AREA-train": {
+ "title": "Training helpers",
+ "paths": ["crates/axonml-train/"],
+ "purpose": "TrainingConfig, history, callbacks such as EarlyStopping, adversarial training, model hub. It has no generic training loop.",
+ "entry": ["crates/axonml-train/src/trainer.rs config, callbacks, progress"],
+ "size": "2.0k lines, 25 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-llm", "AREA-nn", "AREA-optim", "AREA-tensor", "AREA-vision"]}
+},
+"AREA-tui": {
+ "title": "Terminal interface",
+ "paths": ["crates/axonml-tui/"],
+ "purpose": "Interactive terminal dashboard for models, data and training.",
+ "entry": ["crates/axonml-tui/src/app.rs state", "crates/axonml-tui/src/views tabs"],
+ "size": "4.9k lines, 9 tests",
+ "links": {"uses": ["AREA-core", "AREA-nn", "AREA-serialize", "AREA-tensor"]}
+},
+"AREA-umbrella": {
+ "title": "The axonml crate",
+ "paths": ["crates/axonml/"],
+ "purpose": "Re-exports the other crates behind features, plus a browser training monitor.",
+ "entry": ["crates/axonml/src/lib.rs features and prelude", "crates/axonml/examples examples"],
+ "size": "0.8k lines, 17 tests"
+},
+"AREA-vision": {
+ "title": "Computer vision",
+ "paths": ["crates/axonml-vision/"],
+ "purpose": "Image transforms and datasets (MNIST, CIFAR), classification and detection models, losses.",
+ "entry": [
+  "crates/axonml-vision/src/models networks",
+  "crates/axonml-vision/src/datasets datasets",
+  "crates/axonml-vision/src/losses.rs detection losses"
+ ],
+ "size": "18.1k lines, 224 tests",
+ "links": {"uses": ["AREA-autograd", "AREA-core", "AREA-data", "AREA-nn", "AREA-optim", "AREA-serialize", "AREA-tensor"]}
+}
+}
+}

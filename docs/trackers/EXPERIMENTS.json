@@ -1,0 +1,70 @@
+{
+"format": "tracker/1",
+"file": "EXPERIMENTS",
+"about": "Experiments and benchmarks with their numbers",
+"items": {
+"EXP-001": {
+ "title": "Feynman I.9.18 baseline, 200 epochs, 3 seeds",
+ "status": "done",
+ "date": "2026-12-22",
+ "question": "Does the network reach the accuracy goal of the brief on CPU?",
+ "setup": "Model 9 -> 8x48 SiLU -> 1, 16,993 parameters. AdamW lr 1e-3, betas 0.9/0.99, decay 0.01 on weights, clip 1.0. Batch 128, 500 warm-up steps, cosine to 0. Rows 80k/10k/10k, split seed 20261220.",
+ "code": "8ab587a",
+ "path": "experiments/feynman_i_9_18/runs/2026-12-22",
+ "result": "Yes: test MAE 3.81e-5 to 4.19e-5 and R2 above 0.9999996 for all three seeds. The best epoch is at the end, so more epochs may help.",
+ "caveat": "Loss is the mean squared error of the scaled target; MAE is in units of y. The largest single error is far above the MAE.",
+ "runs": [
+  {"seed": 1, "epochs": 200, "best_epoch": 199, "train_mae": 3.734e-05, "val_mae": 3.834e-05, "test_mae": 3.811e-05, "train_loss": 1.021e-08, "val_loss": 1.09e-08, "test_loss": 1.072e-08, "val_r2": 0.99999967, "seconds": 439, "run": "114454-baseline-i1s1"},
+  {"seed": 2, "epochs": 200, "best_epoch": 200, "train_mae": 4.144e-05, "val_mae": 4.172e-05, "test_mae": 4.194e-05, "train_loss": 1.29e-08, "val_loss": 1.353e-08, "test_loss": 1.321e-08, "val_r2": 0.99999966, "seconds": 465, "run": "115213-baseline-i2s2"},
+  {"seed": 3, "epochs": 200, "best_epoch": 200, "train_mae": 3.962e-05, "val_mae": 3.917e-05, "test_mae": 4e-05, "train_loss": 1.139e-08, "val_loss": 1.13e-08, "test_loss": 1.156e-08, "val_r2": 0.99999972, "seconds": 615, "run": "115958-baseline-i3s3"}
+ ],
+ "links": {"related": ["EXP-002"]}
+},
+"EXP-002": {
+ "title": "Feynman I.9.18 with 400 epochs, 3 seeds",
+ "status": "done",
+ "date": "2026-12-23",
+ "question": "Does doubling the epochs help?",
+ "setup": "As EXP-001, with 400 epochs and the cosine schedule stretched to match.",
+ "code": "c2d33d2",
+ "path": "experiments/feynman_i_9_18/runs/2026-12-22 and runs/2026-12-23",
+ "result": "Yes: test MAE falls by 31 to 40 percent for every seed, to 2.30e-5 - 2.91e-5.",
+ "caveat": "The test set has now been looked at twice for this question; do not choose more settings from it. The largest single test error did not improve.",
+ "runs": [
+  {"seed": 1, "epochs": 400, "best_epoch": 399, "train_mae": 2.243e-05, "val_mae": 2.235e-05, "test_mae": 2.304e-05, "train_loss": 4.068e-09, "val_loss": 4.028e-09, "test_loss": 4.518e-09, "val_r2": 0.99999988, "seconds": 1183, "run": "2026-12-22/233247-epochs400-i1s1"},
+  {"seed": 2, "epochs": 400, "best_epoch": 399, "train_mae": 2.87e-05, "val_mae": 2.825e-05, "test_mae": 2.906e-05, "train_loss": 6.426e-09, "val_loss": 6.186e-09, "test_loss": 6.522e-09, "val_r2": 0.99999982, "seconds": 1163, "run": "2026-12-22/235230-epochs400-i2s2"},
+  {"seed": 3, "epochs": 400, "best_epoch": 399, "train_mae": 2.667e-05, "val_mae": 2.654e-05, "test_mae": 2.733e-05, "train_loss": 5.466e-09, "val_loss": 5.447e-09, "test_loss": 5.822e-09, "val_r2": 0.99999985, "seconds": 1203, "run": "2026-12-23/001153-epochs400-i3s3"}
+ ]
+},
+"EXP-003": {
+ "title": "Ways to use 4 cores for one training epoch",
+ "status": "done",
+ "date": "2026-12-22",
+ "question": "Does AxonML's own parallelism use all cores for this small model?",
+ "setup": "One epoch of the EXP-001 model, batch 128, on 4 cores.",
+ "path": "mydoc/perf_knobs.md",
+ "result": "No. The library's row splitting does not help; splitting each batch over the cores in the experiment's code is 2.6 times faster.",
+ "caveat": "One machine with 4 cores; a wider model would behave differently.",
+ "runs": [
+  {"setup": "1 thread", "seconds_per_epoch": 6.0, "cores_busy": "1"},
+  {"setup": "4 threads, library only", "seconds_per_epoch": 6.1, "cores_busy": "1.28"},
+  {"setup": "4 threads, batch split", "seconds_per_epoch": 2.3, "cores_busy": "3.41"}
+ ]
+},
+"EXP-004": {
+ "title": "Cost of the transposed weight copy in Linear",
+ "status": "done",
+ "date": "2026-12-23",
+ "question": "How much of a Linear forward pass is the weight copy?",
+ "setup": "Release build, 4 cores, forward only. 'Contiguous' multiplies the same input with a weight that is already in order. The program is not committed.",
+ "code": "d3c684b",
+ "result": "Most of it: forward is 2.7 to 300 times slower than with a contiguous weight.",
+ "caveat": "Forward only, single machine. The effect on a full training step was not measured.",
+ "runs": [
+  {"batch": 128, "width": 48, "linear_ms": 0.138, "contiguous_ms": 0.051},
+  {"batch": 128, "width": 1024, "linear_ms": 62.8, "contiguous_ms": 6.0},
+  {"batch": 1, "width": 4096, "linear_ms": 969, "contiguous_ms": 3.05}
+ ]
+}
+}
+}

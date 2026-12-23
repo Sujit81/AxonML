@@ -1,0 +1,8 @@
+# Packages used by the Python scripts written for this fork.
+#
+# scripts/trk.py and scripts/tracker/ need Python 3.10 or later and nothing else:
+# every import is from the standard library (argparse, json, re, subprocess,
+# fcntl, tempfile, unittest, ...). Git must be on the PATH for `ledger`.
+#
+# There is therefore nothing to install. If a script starts using a third-party
+# package, list it below with a pinned version and the script that needs it.

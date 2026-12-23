@@ -1,0 +1,84 @@
+{
+"format": "tracker/1",
+"file": "STATE",
+"about": "Where the project stands, and the trail of how it got there",
+"items": {
+"NOW": {
+ "project": "AxonML",
+ "purpose": "Deep-learning framework in pure Rust, close to PyTorch in its interface; 24 crates, CPU by default, GPU behind features",
+ "version": "0.7.0",
+ "branch": "dev/01_iteration, from claude/eloquent-mayer-f5zjz1; not merged, no pull request",
+ "phase": "Understanding done, fixes not approved yet",
+ "headline": "It builds cleanly and 1717 tests pass, but several training, LLM and CLI features silently do the wrong thing. Check `ls def --area X` before relying on one.",
+ "focus": "Waiting for the user's answers: see `ls dec --status pending`",
+ "rules": [
+  "The repository is public: no secrets, email addresses, personal data or names of private repositories.",
+  "Fixing library defects is not approved yet (DEC-013). Open a pull request only when asked.",
+  "Tasks marked proposed are the agent's suggestions, not the user's plan.",
+  "Write trackers only through scripts/trk.py; run `validate` before each commit and `ledger sync` when starting.",
+  "Do not commit code while training runs are in progress (DEC-007)."
+ ],
+ "watch": [
+  "Train with --release.",
+  "Do not tune the Feynman experiment on its test set; it was used twice.",
+  "*.json is ignored by git except where .gitignore says otherwise.",
+  "CI does not run on this branch: run the gates yourself, `ls cmd --kind gate -f cwd,run,result`."
+ ],
+ "updated": "2026-12-23"
+},
+"ST-001": {
+ "date": "2026-09-26",
+ "kind": "quality",
+ "text": "Upstream: every unsafe block documented and enforced in CI; CodeQL alerts fixed.",
+ "links": {"evidence": ["C-a01302f", "C-f84a070"], "about": ["REQ-003"]}
+},
+"ST-002": {
+ "date": "2026-10-10",
+ "kind": "release",
+ "text": "Upstream: version 0.7.0 with GPU training fixes, JIT capture, LoRA and layer checkpointing.",
+ "links": {"evidence": ["C-01843cd", "C-2fc2e76", "C-3bf8c01"]}
+},
+"ST-003": {
+ "date": "2026-12-22",
+ "kind": "setup",
+ "text": "Workspace fetched, built and tested: no warnings, 1717 tests passed.",
+ "links": {"evidence": ["CMD-005"], "about": ["T-001"]}
+},
+"ST-004": {
+ "date": "2026-12-22",
+ "kind": "experiment",
+ "text": "Feynman I.9.18 regression built on AxonML; three seeds at 200 epochs reach test MAE near 4e-5.",
+ "links": {"evidence": ["C-8ab587a", "EXP-001"], "about": ["REQ-006"]}
+},
+"ST-005": {
+ "date": "2026-12-23",
+ "kind": "experiment",
+ "text": "400 epochs lower test MAE by 31 to 40 percent, to 2.3e-5 - 2.9e-5.",
+ "links": {"evidence": ["C-426bfed", "EXP-002"]}
+},
+"ST-006": {
+ "date": "2026-12-23",
+ "kind": "docs",
+ "text": "Notes on performance settings and a feed-forward network tutorial written in mydoc/.",
+ "links": {"evidence": ["C-375fcb1", "C-d3c684b"], "about": ["AREA-notes"]}
+},
+"ST-007": {
+ "date": "2026-12-23",
+ "kind": "process",
+ "text": "Work moved to branch dev/01_iteration.",
+ "links": {"about": ["DEC-009"]}
+},
+"ST-008": {
+ "date": "2026-12-23",
+ "kind": "quality",
+ "text": "60 defects recorded after opening the source of each one, about half of them reproduced on CPU. None is fixed.",
+ "links": {"evidence": ["EXP-004"], "about": ["DEC-013"]}
+},
+"ST-009": {
+ "date": "2026-12-23",
+ "kind": "process",
+ "text": "Trackers and their command line built. No library code changed.",
+ "links": {"evidence": ["CMD-011", "CMD-012"], "about": ["MS-010", "AREA-trackers"]}
+}
+}
+}

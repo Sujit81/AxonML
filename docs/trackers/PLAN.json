@@ -1,0 +1,993 @@
+{
+"format": "tracker/1",
+"file": "PLAN",
+"about": "Requirements, milestones, tasks and risks across the software life cycle",
+"items": {
+"REQ-001": {
+ "title": "Nothing private in the repository: it is public",
+ "kind": "constraint",
+ "status": "accepted",
+ "source": "user, standing rule",
+ "accept": ["no email addresses, secrets, personal data or names of private repositories in new files"],
+ "links": {"checked_by": ["CMD-012"]}
+},
+"REQ-002": {
+ "title": "Every merge passes the CI gates",
+ "kind": "quality",
+ "status": "accepted",
+ "source": ".github/workflows/ci.yml",
+ "accept": ["all jobs of ci.yml pass on the pull request"],
+ "links": {"checked_by": ["CMD-001", "CMD-002", "CMD-003", "CMD-004", "CMD-005"]}
+},
+"REQ-003": {
+ "title": "Every unsafe block explains why it is sound",
+ "kind": "quality",
+ "status": "met",
+ "source": ".github/workflows/ci.yml",
+ "accept": ["clippy::undocumented_unsafe_blocks reports nothing"],
+ "proof": "CMD-002 passed on 2026-12-23",
+ "links": {"checked_by": ["CMD-002"]}
+},
+"REQ-004": {
+ "title": "The build works on the pinned toolchain and the stated minimum Rust version",
+ "kind": "constraint",
+ "status": "accepted",
+ "source": "rust-toolchain.toml (1.95.0), Cargo.toml (1.85)",
+ "accept": ["the workspace checks on both versions"]
+},
+"REQ-005": {
+ "title": "axonml-core and axonml-tensor build without the standard library",
+ "kind": "constraint",
+ "status": "accepted",
+ "source": ".github/workflows/ci.yml",
+ "accept": ["the no_std check passes"],
+ "links": {"checked_by": ["CMD-008"]}
+},
+"REQ-006": {
+ "title": "The Feynman I.9.18 regression meets its accuracy goal on CPU",
+ "kind": "functional",
+ "status": "met",
+ "source": "user brief, experiments/feynman_i_9_18/README.md",
+ "accept": ["targets of the brief met for three seeds", "runs, checkpoints and logs are kept"],
+ "links": {"evidence": ["EXP-001"]}
+},
+"REQ-007": {
+ "title": "Project state can be read with few tokens",
+ "kind": "functional",
+ "status": "met",
+ "source": "user request, 2026-12-23",
+ "accept": [
+  "five tracker files that refer to each other",
+  "a command line that answers questions without printing files"
+ ],
+ "proof": "docs/trackers and scripts/trk.py; sizes from `scripts/trk.py cost`",
+ "links": {"checked_by": ["CMD-011", "CMD-012"]}
+},
+"REQ-008": {
+ "title": "An option does what it says, or is refused",
+ "kind": "functional",
+ "status": "proposed",
+ "source": "defects found on 2026-12-23",
+ "accept": ["no public setting is stored and never read", "no command prints a number that it did not measure"]
+},
+"REQ-009": {
+ "title": "Every trainable weight receives the correct gradient",
+ "kind": "functional",
+ "status": "proposed",
+ "source": "defects found on 2026-12-23",
+ "accept": ["gradients agree with finite differences for every layer and checkpoint mode"]
+},
+"REQ-010": {
+ "title": "A run can be repeated from its seed",
+ "kind": "quality",
+ "status": "proposed",
+ "source": "defects found on 2026-12-23",
+ "accept": ["same seed and thread count give the same weights"]
+},
+"REQ-011": {
+ "title": "A saved model is complete, and loading reports what did not fit",
+ "kind": "functional",
+ "status": "proposed",
+ "source": "defects found on 2026-12-23",
+ "accept": ["save and load give the same output, adapters included", "a mismatch is an error"]
+},
+"REQ-012": {
+ "title": "A dense layer on CPU costs little more than its matrix multiply",
+ "kind": "quality",
+ "status": "proposed",
+ "source": "EXP-003 and EXP-004",
+ "accept": ["Linear forward within 1.5 times a contiguous multiply"]
+},
+"REQ-013": {
+ "title": "Documentation describes the code as it is",
+ "kind": "quality",
+ "status": "proposed",
+ "source": "defects found on 2026-12-23",
+ "accept": ["no open defect of kind docs"]
+},
+"REQ-014": {
+ "title": "No known vulnerable dependency at release time",
+ "kind": "quality",
+ "status": "proposed",
+ "source": "SECURITY.md",
+ "accept": ["an advisory check passes before each release"]
+},
+"MS-001": {
+ "title": "Feynman experiment and study notes",
+ "status": "done",
+ "goal": "A complete training example on AxonML, and notes that explain it.",
+ "accept": ["three seeds at 200 and 400 epochs", "both documents in mydoc/"],
+ "closed": "2026-12-23"
+},
+"MS-002": {
+ "title": "Training you can trust",
+ "status": "proposed",
+ "goal": "Autograd, layers, optimizers, data and saving are free of silent errors.",
+ "accept": [
+  "no open high or critical defect in autograd, nn, optim, data, serialize and train",
+  "each fix has a test that failed before"
+ ],
+ "links": {"blocked_by": ["DEC-013"]}
+},
+"MS-003": {
+ "title": "A command line that does what it says",
+ "status": "proposed",
+ "goal": "axonml train, quant, bench and export apply or refuse every option.",
+ "accept": ["no open defect in area cli"],
+ "links": {"blocked_by": ["DEC-013"]}
+},
+"MS-004": {
+ "title": "Fast on the CPU",
+ "status": "proposed",
+ "goal": "Dense training on CPU without avoidable copies.",
+ "accept": ["Linear within 1.5 times a contiguous multiply", "before and after numbers recorded as EXP"],
+ "links": {"blocked_by": ["DEC-013"]}
+},
+"MS-005": {
+ "title": "Correct language models and quantization",
+ "status": "proposed",
+ "goal": "The LLM and quant crates give correct results in all documented modes.",
+ "accept": ["no open high defect in areas llm and quant", "cached and full generation agree"],
+ "links": {"blocked_by": ["DEC-013"]}
+},
+"MS-006": {
+ "title": "GPU and multi-device code verified on hardware",
+ "status": "proposed",
+ "goal": "What was only read so far is run on real devices.",
+ "accept": ["tests ran on a CUDA card and on two devices", "defects that were only read are confirmed or closed"]
+},
+"MS-007": {
+ "title": "Quality gates",
+ "status": "proposed",
+ "goal": "Mistakes of the kind found so far are caught before a merge.",
+ "accept": ["CI covers the experiment and the trackers", "gradients of every layer are checked"]
+},
+"MS-008": {
+ "title": "Truthful documentation",
+ "status": "proposed",
+ "goal": "Docs, comments and notes match the code.",
+ "accept": ["no open defect of kind docs"]
+},
+"MS-009": {
+ "title": "Release and operations",
+ "status": "proposed",
+ "goal": "A release can be made, checked and undone by following written steps.",
+ "accept": ["a dry run of the release steps succeeded"]
+},
+"MS-010": {
+ "title": "Project tracking",
+ "status": "doing",
+ "goal": "Any session finds the state of the project in one command.",
+ "accept": ["all trackers valid", "open questions about them answered"]
+},
+"MS-011": {
+ "title": "Next experiments",
+ "status": "proposed",
+ "goal": "The experiment shows whether library fixes help, and its final numbers are unbiased.",
+ "accept": ["each experiment has a question written down before it starts"]
+},
+"T-001": {
+ "title": "Fetch, build and test the workspace",
+ "status": "done",
+ "aspect": "testing",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-repo",
+ "accept": ["build without warnings", "all tests pass"],
+ "proof": "1717 tests passed with --locked",
+ "closed": "2026-12-22",
+ "links": {"part_of": ["MS-001"]}
+},
+"T-002": {
+ "title": "Build the Feynman regression end to end",
+ "status": "done",
+ "aspect": "experiment",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-feynman",
+ "accept": ["data, training, metrics, checkpoints and inference work", "gradients checked against finite differences"],
+ "closed": "2026-12-22",
+ "links": {"part_of": ["MS-001"], "implements": ["REQ-006"], "governed_by": ["DEC-001", "DEC-003"], "evidence": ["C-8ab587a"]}
+},
+"T-003": {
+ "title": "Run three baseline seeds",
+ "status": "done",
+ "aspect": "experiment",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-feynman",
+ "accept": ["three complete run folders"],
+ "closed": "2026-12-22",
+ "links": {"part_of": ["MS-001"], "evidence": ["C-c2d33d2", "EXP-001"]}
+},
+"T-004": {
+ "title": "Run three seeds with 400 epochs",
+ "status": "done",
+ "aspect": "experiment",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-feynman",
+ "accept": ["comparison with the baseline"],
+ "closed": "2026-12-23",
+ "links": {"part_of": ["MS-001"], "governed_by": ["DEC-006"], "evidence": ["C-426bfed", "EXP-002"]}
+},
+"T-005": {
+ "title": "Explain the performance settings",
+ "status": "done",
+ "aspect": "docs",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-notes",
+ "accept": ["every setting with default, purpose and state"],
+ "closed": "2026-12-23",
+ "links": {"part_of": ["MS-001"], "governed_by": ["DEC-008"], "evidence": ["C-375fcb1"]}
+},
+"T-006": {
+ "title": "Write the feed-forward network tutorial",
+ "status": "done",
+ "aspect": "docs",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-notes",
+ "accept": ["from data to inference, tied to the code"],
+ "closed": "2026-12-23",
+ "links": {"part_of": ["MS-001"], "governed_by": ["DEC-008"], "evidence": ["C-d3c684b"]}
+},
+"T-007": {
+ "title": "Make checkpointing keep gradients and dropout masks",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p0",
+ "size": "M",
+ "area": "AREA-autograd",
+ "accept": [
+  "a test fails before and passes after",
+  "both checkpoint functions agree with a run without checkpointing, dropout included"
+ ],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-001", "DEF-002", "DEF-003", "DEF-004"], "implements": ["REQ-009"]}
+},
+"T-008": {
+ "title": "Reject shape mismatches in mse_loss, reshape and transpose",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p0",
+ "size": "S",
+ "area": "AREA-autograd",
+ "accept": ["a test fails before and passes after", "existing callers still pass"],
+ "note": "May change a public signature; decide between Result and panic first.",
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-008", "DEF-009"], "implements": ["REQ-008"]}
+},
+"T-009": {
+ "title": "Remove or repair the Module impl of MSELoss",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-nn",
+ "accept": ["a test fails before and passes after"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-011"]}
+},
+"T-010": {
+ "title": "Save LoRA adapters with the model",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p0",
+ "size": "S",
+ "area": "AREA-nn",
+ "accept": ["a test fails before and passes after", "save and load give the same output with adapters"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-014"], "implements": ["REQ-011"]}
+},
+"T-011": {
+ "title": "Make load_model report parameters that do not fit",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p0",
+ "size": "S",
+ "area": "AREA-serialize",
+ "accept": ["a test fails before and passes after", "a mismatch cannot return Ok without the caller noticing"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-027"], "implements": ["REQ-011"]}
+},
+"T-012": {
+ "title": "Correct learning-rate schedules at their ends",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-optim",
+ "accept": ["a test fails before and passes after", "step() and get_lr() agree for every step"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-021", "DEF-022"]}
+},
+"T-013": {
+ "title": "Report non-finite gradients when clipping",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-optim",
+ "accept": ["a test fails before and passes after"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-020"]}
+},
+"T-014": {
+ "title": "Complete AdamW: amsgrad, state export, parameter groups",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-optim",
+ "accept": ["a test fails before and passes after", "a resumed run equals an uninterrupted one"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-018", "DEF-019"], "implements": ["REQ-010"]}
+},
+"T-015": {
+ "title": "Repair EarlyStopping in max mode",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-train",
+ "accept": ["a test fails before and passes after"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-028"]}
+},
+"T-016": {
+ "title": "Use or remove the unread TrainingConfig fields",
+ "status": "proposed",
+ "aspect": "architecture",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-train",
+ "accept": ["every remaining field changes behaviour in a test"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-029"], "implements": ["REQ-008"]}
+},
+"T-017": {
+ "title": "Give shuffling, sampling, splitting and transforms a seed",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-data",
+ "accept": ["a test fails before and passes after", "the same seed gives the same order and split"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-024"], "implements": ["REQ-010"]}
+},
+"T-018": {
+ "title": "Make DataLoader workers and per-channel normalisation honest",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-data",
+ "accept": ["a test fails before and passes after"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-025", "DEF-026"], "implements": ["REQ-008"]}
+},
+"T-019": {
+ "title": "Correct the initializers",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-nn",
+ "accept": ["a test fails before and passes after", "rows of orthogonal() are orthogonal to 1e-5"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-012", "DEF-013"]}
+},
+"T-020": {
+ "title": "Honour the autocast dtype; settle GradScaler and inference_mode",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-autograd",
+ "accept": ["autocast(F32) changes nothing", "what stays documented works"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-005", "DEF-006", "DEF-023"], "implements": ["REQ-008"]}
+},
+"T-021": {
+ "title": "Stop the graph from growing without a backward pass",
+ "status": "proposed",
+ "aspect": "architecture",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-autograd",
+ "accept": ["1000 forward passes without backward keep the node count bounded"],
+ "links": {"part_of": ["MS-002"], "fixes": ["DEF-007"]}
+},
+"T-022": {
+ "title": "Apply every training option, or refuse it",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-cli",
+ "accept": [
+  "a test fails before and passes after",
+  "clipping, scheduler, weight decay change the result",
+  "mixed precision and workers work or are an error"
+ ],
+ "links": {"part_of": ["MS-003"], "fixes": ["DEF-038", "DEF-039"], "implements": ["REQ-008"]}
+},
+"T-023": {
+ "title": "Shuffle training data and honour --seed",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-cli",
+ "accept": ["a test fails before and passes after", "two runs with one seed give the same loss"],
+ "links": {"part_of": ["MS-003"], "depends_on": ["T-017"], "fixes": ["DEF-040", "DEF-041"], "implements": ["REQ-010"]}
+},
+"T-024": {
+ "title": "Always save the best epoch and report true final values",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-cli",
+ "accept": ["a test fails before and passes after"],
+ "links": {"part_of": ["MS-003"], "fixes": ["DEF-042"]}
+},
+"T-025": {
+ "title": "Make quant convert write quantized weights",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-cli",
+ "accept": ["the Q8 file is about a quarter of the f32 file", "it loads and gives close outputs"],
+ "links": {"part_of": ["MS-003"], "fixes": ["DEF-043"], "implements": ["REQ-008"]}
+},
+"T-026": {
+ "title": "Measure in quant benchmark and bench, or remove them",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-cli",
+ "accept": ["timings come from running the model"],
+ "links": {"part_of": ["MS-003"], "fixes": ["DEF-044", "DEF-045"], "implements": ["REQ-008"]}
+},
+"T-027": {
+ "title": "Make export refuse what it cannot do",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-cli",
+ "accept": ["--quantize and TorchScript give an error or a real file"],
+ "links": {"part_of": ["MS-003"], "fixes": ["DEF-046"], "implements": ["REQ-008"]}
+},
+"T-028": {
+ "title": "Add a repeatable CPU benchmark for a dense training step",
+ "status": "proposed",
+ "aspect": "performance",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-nn",
+ "accept": ["forward, backward and update timed for widths 48, 256 and 1024", "numbers recorded as EXP"],
+ "note": "EXP-004 covers forward only and its program was not kept.",
+ "links": {"part_of": ["MS-004"], "evidence": ["EXP-004"]}
+},
+"T-029": {
+ "title": "Remove the transposed weight copy from Linear",
+ "status": "proposed",
+ "aspect": "performance",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-nn",
+ "accept": ["within 1.5 times a contiguous multiply", "results equal to rounding"],
+ "links": {"part_of": ["MS-004"], "depends_on": ["T-028"], "fixes": ["DEF-015"], "implements": ["REQ-012"]}
+},
+"T-030": {
+ "title": "Fast path for broadcast arithmetic, on all cores",
+ "status": "proposed",
+ "aspect": "performance",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-tensor",
+ "accept": ["adding a bias row costs at most twice a same-shape add"],
+ "links": {"part_of": ["MS-004"], "depends_on": ["T-028"], "fixes": ["DEF-016"], "implements": ["REQ-012"]}
+},
+"T-031": {
+ "title": "Try batch splitting inside the library",
+ "status": "proposed",
+ "aspect": "architecture",
+ "priority": "p3",
+ "size": "L",
+ "area": "AREA-nn",
+ "accept": ["design note with the trade-offs", "speed-up measured on 4 cores"],
+ "links": {"part_of": ["MS-004"], "depends_on": ["T-029"], "governed_by": ["DEC-003"], "evidence": ["EXP-003"]}
+},
+"T-032": {
+ "title": "Give Qwen3 key and value projections their gradient",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p0",
+ "size": "S",
+ "area": "AREA-llm",
+ "accept": ["a test fails before and passes after"],
+ "links": {"part_of": ["MS-005"], "fixes": ["DEF-032"], "implements": ["REQ-009"]}
+},
+"T-033": {
+ "title": "Tie the Qwen3 embedding and output layer for real",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-llm",
+ "accept": ["a test fails before and passes after", "exported GGUF gives the same logits after training"],
+ "links": {"part_of": ["MS-005"], "fixes": ["DEF-037"]}
+},
+"T-034": {
+ "title": "Repair Mistral's sliding window and trim its cache",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-llm",
+ "accept": ["cached and full logits agree beyond three windows"],
+ "links": {"part_of": ["MS-005"], "fixes": ["DEF-033", "DEF-034"]}
+},
+"T-035": {
+ "title": "Implement or remove GPT-2 cached generation",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-llm",
+ "accept": ["cached and full logits agree"],
+ "links": {"part_of": ["MS-005"], "fixes": ["DEF-035"]}
+},
+"T-036": {
+ "title": "Preallocate the KV cache",
+ "status": "proposed",
+ "aspect": "performance",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-llm",
+ "accept": ["time per token stays flat over 1000 tokens"],
+ "links": {"part_of": ["MS-005"], "fixes": ["DEF-036"]}
+},
+"T-037": {
+ "title": "Support any layer size in QuantizedLinear",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-quant",
+ "accept": ["a test fails before and passes after", "input sizes 1 to 100 agree with f32 within the expected error"],
+ "links": {"part_of": ["MS-005"], "fixes": ["DEF-030"]}
+},
+"T-038": {
+ "title": "Get access to a CUDA card for testing",
+ "status": "proposed",
+ "aspect": "operations",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-core",
+ "accept": ["the workspace tests run with axonml-core/cuda"],
+ "note": "Nothing on a GPU was run so far.",
+ "links": {"part_of": ["MS-006"]}
+},
+"T-039": {
+ "title": "Stop reductions and map from panicking on GPU tensors",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-tensor",
+ "accept": ["a test fails before and passes after", "all eight functions pass on CUDA"],
+ "links": {"part_of": ["MS-006"], "depends_on": ["T-038"], "blocked_by": ["DEC-013"], "fixes": ["DEF-017"]}
+},
+"T-040": {
+ "title": "Repair descriptor handling in Vulkan and pipeline reuse in wgpu",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-core",
+ "accept": ["1000 operations in a row give correct results", "one compilation per shader"],
+ "links": {"part_of": ["MS-006"], "blocked_by": ["DEC-013"], "fixes": ["DEF-052", "DEF-053"]}
+},
+"T-041": {
+ "title": "Use the GPU kernel for AvgPool2d backward",
+ "status": "proposed",
+ "aspect": "performance",
+ "priority": "p3",
+ "size": "S",
+ "area": "AREA-autograd",
+ "accept": ["CPU and GPU gradients agree"],
+ "links": {"part_of": ["MS-006"], "depends_on": ["T-038"], "blocked_by": ["DEC-013"], "fixes": ["DEF-010"]}
+},
+"T-042": {
+ "title": "Fall back when a card has no FP4 support",
+ "status": "proposed",
+ "aspect": "implementation",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-subbit",
+ "accept": ["a test fails before and passes after"],
+ "links": {"part_of": ["MS-006"], "depends_on": ["T-038"], "blocked_by": ["DEC-013"], "fixes": ["DEF-056"]}
+},
+"T-043": {
+ "title": "Decide the future of FSDP and unused DDP parts",
+ "status": "proposed",
+ "aspect": "architecture",
+ "priority": "p2",
+ "size": "L",
+ "area": "AREA-distributed",
+ "accept": ["two-process test for DDP and FSDP", "unsupported modes return an error"],
+ "note": "Needs two devices, or two processes with a CPU backend.",
+ "links": {"part_of": ["MS-006"], "blocked_by": ["DEC-013"], "fixes": ["DEF-047", "DEF-048", "DEF-049"]}
+},
+"T-044": {
+ "title": "Run CI for the experiment and the trackers",
+ "status": "proposed",
+ "aspect": "ci",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-ci",
+ "accept": ["jobs for CMD-010, CMD-011 and CMD-012", "development branches or their pull requests are covered"],
+ "links": {"part_of": ["MS-007"], "blocked_by": ["DEC-014"], "fixes": ["DEF-060"], "implements": ["REQ-002"]}
+},
+"T-045": {
+ "title": "Check gradients of every layer by finite differences",
+ "status": "proposed",
+ "aspect": "testing",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-nn",
+ "accept": ["each layer and loss has a test", "tests also run inside both checkpoint modes"],
+ "note": "tests/correctness.rs of the experiment shows the method.",
+ "links": {"part_of": ["MS-007"], "implements": ["REQ-009"]}
+},
+"T-046": {
+ "title": "Test that public options have an effect",
+ "status": "proposed",
+ "aspect": "testing",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-cli",
+ "accept": ["one test per training option that compares results"],
+ "links": {"part_of": ["MS-007"], "implements": ["REQ-008"]}
+},
+"T-047": {
+ "title": "Compare cached and full generation for every language model",
+ "status": "proposed",
+ "aspect": "testing",
+ "priority": "p2",
+ "size": "M",
+ "area": "AREA-llm",
+ "accept": ["one test per model"],
+ "links": {"part_of": ["MS-007"]}
+},
+"T-048": {
+ "title": "Add first tests for axonml-subbit and axonml-dashboard",
+ "status": "proposed",
+ "aspect": "testing",
+ "priority": "p3",
+ "size": "L",
+ "area": "AREA-subbit",
+ "accept": ["both crates have tests that run in CI"],
+ "links": {"part_of": ["MS-007"]}
+},
+"T-049": {
+ "title": "Find the tests that need retries",
+ "status": "proposed",
+ "aspect": "testing",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-ci",
+ "accept": ["ten runs without retries; failing tests listed as defects"],
+ "links": {"part_of": ["MS-007"]}
+},
+"T-050": {
+ "title": "Check the minimum Rust version in CI",
+ "status": "proposed",
+ "aspect": "ci",
+ "priority": "p3",
+ "size": "S",
+ "area": "AREA-ci",
+ "accept": ["cargo check passes on 1.85, or the stated version changes"],
+ "links": {"part_of": ["MS-007"], "implements": ["REQ-004"]}
+},
+"T-051": {
+ "title": "Check dependencies for known vulnerabilities",
+ "status": "proposed",
+ "aspect": "security",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-repo",
+ "accept": ["cargo audit or cargo deny runs weekly and before a release"],
+ "note": "CodeQL runs on main and weekly; no dependency check exists in .github.",
+ "links": {"part_of": ["MS-007"], "implements": ["REQ-014"]}
+},
+"T-052": {
+ "title": "Review the server's accounts, tokens and file handling",
+ "status": "proposed",
+ "aspect": "security",
+ "priority": "p2",
+ "size": "L",
+ "area": "AREA-server",
+ "accept": ["written review of auth, uploads and notebooks", "findings recorded as defects"],
+ "note": "Not looked at so far.",
+ "links": {"part_of": ["MS-007"]}
+},
+"T-053": {
+ "title": "Fuzz the parsers for model files",
+ "status": "proposed",
+ "aspect": "security",
+ "priority": "p3",
+ "size": "M",
+ "area": "AREA-serialize",
+ "accept": ["GGUF, ONNX, .axonml and checkpoint readers return errors, not panics, on damaged files"],
+ "links": {"part_of": ["MS-007"]}
+},
+"T-054": {
+ "title": "Correct the four wrong passages in perf_knobs.md",
+ "status": "proposed",
+ "aspect": "docs",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-notes",
+ "accept": ["text agrees with the defects it mentions", "measured Linear cost added"],
+ "links": {"part_of": ["MS-008"], "fixes": ["DEF-058"], "implements": ["REQ-013"]}
+},
+"T-055": {
+ "title": "Correct wrong comments and the contribution guide",
+ "status": "proposed",
+ "aspect": "docs",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-repo",
+ "accept": ["each comment checked against the code"],
+ "links": {"part_of": ["MS-008"], "blocked_by": ["DEC-013"], "fixes": ["DEF-031", "DEF-051", "DEF-055", "DEF-057", "DEF-059"], "implements": ["REQ-013"]}
+},
+"T-056": {
+ "title": "Read AXONML_ switches in one way and list them",
+ "status": "proposed",
+ "aspect": "docs",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-core",
+ "accept": ["0 disables every switch", "one page lists all of them"],
+ "links": {"part_of": ["MS-008"], "blocked_by": ["DEC-013"], "fixes": ["DEF-054"], "implements": ["REQ-008"]}
+},
+"T-057": {
+ "title": "State which parts are experimental",
+ "status": "proposed",
+ "aspect": "docs",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-docs",
+ "accept": ["README and docs name the state of fusion, JIT, FSDP, wgpu and Vulkan"],
+ "links": {"part_of": ["MS-008"], "fixes": ["DEF-050"]}
+},
+"T-058": {
+ "title": "Keep the trackers out of the published site",
+ "status": "proposed",
+ "aspect": "docs",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-docs",
+ "accept": ["exclude line in docs/_config.yml", "a site build has no trackers directory"],
+ "links": {"part_of": ["MS-008"], "blocked_by": ["DEC-017"]}
+},
+"T-059": {
+ "title": "Write the release steps down",
+ "status": "proposed",
+ "aspect": "release",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-ci",
+ "accept": ["version, changelog, tag, publish and check, in order", "what to do when one of 24 crates fails"],
+ "note": "publish.yml runs on a version tag with --no-verify.",
+ "links": {"part_of": ["MS-009"]}
+},
+"T-060": {
+ "title": "Decide how changes go back upstream",
+ "status": "proposed",
+ "aspect": "process",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-repo",
+ "accept": ["rule for what is sent upstream and how the fork is updated"],
+ "links": {"part_of": ["MS-009"], "blocked_by": ["DEC-013"]}
+},
+"T-061": {
+ "title": "Write deployment and backup notes for the server",
+ "status": "proposed",
+ "aspect": "operations",
+ "priority": "p3",
+ "size": "M",
+ "area": "AREA-server",
+ "accept": ["install, configure, back up, restore and upgrade are described and tried once"],
+ "links": {"part_of": ["MS-009"]}
+},
+"T-062": {
+ "title": "Plan regular maintenance",
+ "status": "proposed",
+ "aspect": "maintenance",
+ "priority": "p3",
+ "size": "S",
+ "area": "AREA-repo",
+ "accept": ["interval for toolchain, dependencies, CUDA kernels and tracker review"],
+ "links": {"part_of": ["MS-009"]}
+},
+"T-063": {
+ "title": "Define the tracker format",
+ "status": "done",
+ "aspect": "requirements",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-trackers",
+ "accept": ["every field, ID and relation described"],
+ "proof": "docs/trackers/FORMAT.md",
+ "closed": "2026-12-23",
+ "links": {"part_of": ["MS-010"], "implements": ["REQ-007"], "governed_by": ["DEC-010", "DEC-011"]}
+},
+"T-064": {
+ "title": "Build the tracker command line with tests",
+ "status": "done",
+ "aspect": "implementation",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-trackers",
+ "accept": ["read, write, ledger and validate commands", "tests pass"],
+ "proof": "scripts/trk.py, scripts/tracker/tests",
+ "closed": "2026-12-23",
+ "links": {"part_of": ["MS-010"], "implements": ["REQ-007"], "governed_by": ["DEC-011"]}
+},
+"T-065": {
+ "title": "Fill the trackers with checked content",
+ "status": "done",
+ "aspect": "process",
+ "priority": "p1",
+ "size": "M",
+ "area": "AREA-trackers",
+ "accept": ["every defect opened in the source", "validate reports no errors"],
+ "proof": "docs/trackers/*.json",
+ "closed": "2026-12-23",
+ "links": {"part_of": ["MS-010"], "implements": ["REQ-007"], "governed_by": ["DEC-012"]}
+},
+"T-066": {
+ "title": "Point new sessions at the trackers",
+ "status": "proposed",
+ "aspect": "process",
+ "priority": "p1",
+ "size": "S",
+ "area": "AREA-trackers",
+ "accept": ["a root CLAUDE.md names scripts/trk.py brief"],
+ "links": {"part_of": ["MS-010"], "blocked_by": ["DEC-015"], "mitigates": ["RISK-004"]}
+},
+"T-067": {
+ "title": "Settle the folder name",
+ "status": "proposed",
+ "aspect": "process",
+ "priority": "p3",
+ "size": "S",
+ "area": "AREA-trackers",
+ "accept": ["name confirmed, or folder moved and tool adjusted"],
+ "links": {"part_of": ["MS-010"], "blocked_by": ["DEC-016"]}
+},
+"T-068": {
+ "title": "Measure what the Linear fix does for training time",
+ "status": "proposed",
+ "aspect": "experiment",
+ "priority": "p2",
+ "size": "S",
+ "area": "AREA-feynman",
+ "accept": ["epoch time before and after, same seed and threads", "validation loss unchanged to rounding"],
+ "links": {"part_of": ["MS-011"], "depends_on": ["T-029"]}
+},
+"T-069": {
+ "title": "Confirm the final accuracy on a fresh split",
+ "status": "proposed",
+ "aspect": "experiment",
+ "priority": "p3",
+ "size": "S",
+ "area": "AREA-feynman",
+ "accept": ["new split seed chosen before training", "test part scored once"],
+ "links": {"part_of": ["MS-011"], "mitigates": ["RISK-005"]}
+},
+"RISK-001": {
+ "title": "Fixes change results that people already rely on",
+ "status": "open",
+ "likelihood": "medium",
+ "severity": "medium",
+ "effect": "Existing runs and scripts give other numbers after an upgrade.",
+ "response": "One change per commit, a test for each, and a changelog entry for behaviour changes.",
+ "trigger": "A recorded run cannot be repeated."
+},
+"RISK-002": {
+ "title": "GPU and multi-device code is changed without hardware to run it",
+ "status": "open",
+ "likelihood": "high",
+ "severity": "high",
+ "effect": "A fix that looks right breaks GPU users.",
+ "response": "Do MS-006 only with a device; otherwise leave the defects as read.",
+ "trigger": "A GPU change is merged without a CMD that ran on a GPU."
+},
+"RISK-003": {
+ "title": "The fork drifts away from the upstream project",
+ "status": "open",
+ "likelihood": "medium",
+ "severity": "medium",
+ "effect": "Merging later becomes expensive; fixes are never shared.",
+ "response": "Small, separate commits; decide early what goes upstream (see plan, MS-009).",
+ "trigger": "Upstream releases a version that touches the same files."
+},
+"RISK-004": {
+ "title": "The trackers go stale",
+ "status": "open",
+ "likelihood": "high",
+ "severity": "medium",
+ "effect": "Agents act on wrong facts, which is worse than having none.",
+ "response": "Update them in the same commit as the change; run validate before every commit.",
+ "trigger": "ledger status shows many missing commits."
+},
+"RISK-005": {
+ "title": "The test set of the experiment loses its value",
+ "status": "open",
+ "likelihood": "medium",
+ "severity": "medium",
+ "effect": "Reported accuracy becomes too optimistic.",
+ "response": "Choose settings on validation data only. Use a new split for a final claim.",
+ "trigger": "Another setting is compared on test numbers.",
+ "links": {"about": ["EXP-002"]}
+},
+"RISK-006": {
+ "title": "Retries hide flaky tests",
+ "status": "open",
+ "likelihood": "medium",
+ "severity": "medium",
+ "effect": "Real race conditions reach a release.",
+ "response": "List retried tests and treat them as defects.",
+ "trigger": "A test passes only on its second attempt.",
+ "links": {"about": ["DEF-060"]}
+},
+"RISK-007": {
+ "title": "Publishing stops half-way through 24 crates",
+ "status": "open",
+ "likelihood": "low",
+ "severity": "high",
+ "effect": "Some crates on crates.io have the new version, others the old one.",
+ "response": "Dry run first; written recovery steps; the workflow can be resumed.",
+ "trigger": "The publish job fails after the first crate."
+},
+"RISK-008": {
+ "title": "Committed run folders make the repository large",
+ "status": "open",
+ "likelihood": "medium",
+ "severity": "low",
+ "effect": "Slow clones.",
+ "response": "Keep reports; move checkpoints elsewhere if the size becomes a problem.",
+ "trigger": "runs/ grows past 100 MB.",
+ "links": {"about": ["DEC-005"]}
+},
+"RISK-009": {
+ "title": "The web server is exposed without a security review",
+ "status": "open",
+ "likelihood": "low",
+ "severity": "critical",
+ "effect": "Accounts or files of users are exposed.",
+ "response": "Do not deploy it publicly before the review task is done.",
+ "trigger": "Someone plans a public deployment.",
+ "links": {"about": ["AREA-server"]}
+}
+}
+}

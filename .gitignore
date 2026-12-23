@@ -77,6 +77,7 @@ data/
 *.csv
 *.json
 !Cargo.json
+!/docs/trackers/*.json
 *.parquet
 *.arrow
 

@@ -478,7 +478,7 @@ flowchart TD
 | Batched matmul | one launch for a whole stack of matrices |
 | Convolution as one big matmul (im2col) | rearrange patches into a table, then one multiply. Fast, but needs a large temporary buffer |
 | Direct depthwise convolution | skips that buffer. `AXONML_NO_DIRECT_DEPTHWISE=1` switches back |
-| Fused attention | never stores the T×T score table. **Kernel limit: 2,048 tokens**, and I found no check for it |
+| Fused attention | never stores the T×T score table. A code comment states a 2,048-token limit; the code has none |
 | Fused language-model ops | RMSNorm, RoPE, SwiGLU and similar, one launch each |
 | Fused Adam / AdamW | one launch per weight tensor, updated in place |
 
@@ -496,7 +496,7 @@ For `AXONML_TF32`, setting the variable to **any** value turns it on, even `0`. 
 
 | What you call | What happens |
 |---|---|
-| `max`, `min`, `prod`, `argmax`, `argmin` | the whole tensor is downloaded and computed on the CPU |
+| `max`, `min`, `prod`, `argmax`, `argmin` | the program stops with an error (panic): the code reads GPU memory as if it were CPU memory |
 | `sum` of a long 1-D array | one GPU thread does all of it |
 | AvgPool2d backward | runs on the CPU, although a GPU kernel exists |
 | gradient clipping | waits on or downloads each parameter |
@@ -586,7 +586,7 @@ Warnings from reading the code *(inferred, not run)*:
 
 - **Mistral's window mask** mixes two ways of counting positions. Once text is longer than about twice the window, every position would be masked, producing invalid numbers.
 - **Mistral's cache keeps growing** even though only the window is used.
-- **Qwen3 grouped-query attention on GPU** returns a result with no gradient link, so training would not update two of its weight matrices.
+- **Qwen3 grouped-query attention**, on CPU as well as GPU, returns a result with no gradient link, so training would not update two of its weight matrices.
 
 ### 10.3 Layer checkpointing 🔧
 
@@ -637,7 +637,7 @@ Weights are grouped in blocks of 32 that share a scale factor.
 | Loading a GGUF into Qwen3 | converts everything back to F32: smaller file, **no** memory saving |
 | `quantize` command-line tool | ⚠️ converts back to F32 before saving: not smaller, only less accurate. Its `benchmark` prints **simulated** timings. Calibration options are ignored |
 | `export --quantize / --precision` | ⚠️ ignored by the ONNX and TFLite exporters, which still report a size reduction |
-| `QuantizedLinear`, BitNet, Q1_0 kernels | 📦 used only by examples or tests. *(inferred)* `QuantizedLinear` is wrong when the input size is not a multiple of 32 |
+| `QuantizedLinear`, BitNet, Q1_0 kernels | 📦 used only by examples or tests. *(from reading)* `QuantizedLinear` can crash or give wrong results when the input size is not a multiple of 32 |
 | Calibration (finding good rounding ranges) | 📦 computed, never used by quantization |
 
 The variable is read inside the library function `export_qwen3_to_gguf`. No program in this repository calls it, so it applies to programs you write.
@@ -742,7 +742,6 @@ AXONML_PROFILE_BACKWARD=1 ./your_program
 | CPU matmul offload to CUDA | 4,000,000 flops | only in a `cuda` build |
 | CPU convolution offload to CUDA | 500,000 flops | only in a `cuda` build |
 | CUDA memory kept for reuse | 80% of the card | |
-| fused attention longest sequence | 2,048 tokens | |
 | prefetch queue | 2 batches | |
 | FlashAttention block size | 64, used only above 128 tokens | |
 | DDP bucket size | 25,000,000 elements | unused by DDP |
@@ -767,12 +766,12 @@ AXONML_PROFILE_BACKWARD=1 ./your_program
 
 Found by reading the code. **None of these was profiled**, so their real impact is unknown.
 
-1. **Every `Linear` layer copies its weight matrix the slow way.** It transposes the weight (a view), and the multiply then needs it in order. The copy works out each element's position one at a time and allocates a small list for each element. A 4096×4096 layer would do that about 16.7 million times per forward pass. (`axonml-nn/src/layers/linear.rs`, `axonml-tensor/src/tensor.rs` `copy_data_to`)
+1. **Every `Linear` layer copies its weight matrix the slow way.** It transposes the weight (a view), and the multiply then needs it in order. The copy works out each element's position one at a time and allocates a small list for each element. A 4096×4096 layer would do that about 16.7 million times per forward pass. (`axonml-nn/src/layers/linear.rs`, `axonml-tensor/src/tensor.rs` `copy_data_to`) Measured later on 4 cores, forward pass only: batch 128 at width 48 took 0.138 ms against 0.051 ms without the copy, and at width 1024 62.8 ms against 6.0 ms.
 2. **Broadcasting does the same per-element work.** Every bias addition takes this path.
 3. Tensor `+ - * /` use one core.
-4. `AdamW` uses one core.
+4. `AdamW` uses one core. In a later measurement it was still about as fast as the parallel `Adam`, so this is not a priority.
 5. Many operations copy their input before working on it.
-6. In a GPU build, `max`, `argmax`, AvgPool2d backward and gradient clipping go back to the CPU ([9.5](#95-where-the-gpu-build-is-slow-)).
+6. In a GPU build, `max` and `argmax` panic, and AvgPool2d backward and gradient clipping go back to the CPU ([9.5](#95-where-the-gpu-build-is-slow-)).
 
 ### 15.2 Looks useful, but is not
 

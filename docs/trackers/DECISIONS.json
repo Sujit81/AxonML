@@ -1,0 +1,214 @@
+{
+"format": "tracker/1",
+"file": "DECISIONS",
+"about": "Decisions taken, by whom, and questions waiting for an answer",
+"items": {
+"DEC-001": {
+ "title": "Build the Feynman experiment in Rust on this repository",
+ "status": "accepted",
+ "by": "user",
+ "asked": "before",
+ "date": "2026-12-22",
+ "context": "The brief asked for Zig 0.17.1 with OpenBLAS, then for 'Axiom' with mature tooling. The agent asked which Axiom was meant.",
+ "decision": "The checked-out repository, AxonML, is the one meant.",
+ "alternatives": ["Zig with OpenBLAS: the original brief, replaced by the user"],
+ "consequences": "No OpenBLAS and no Zig kernels. Missing library features had to be written in the experiment.",
+ "links": {"evidence": ["C-8ab587a"], "about": ["AREA-feynman"]}
+},
+"DEC-002": {
+ "title": "Use all CPU cores, library threads included",
+ "status": "accepted",
+ "by": "user",
+ "asked": "directed",
+ "date": "2026-12-22",
+ "context": "Training runs on a CPU with 4 cores.",
+ "decision": "All detected cores are used by default (--threads 0).",
+ "consequences": "Results repeat exactly only for the same thread count.",
+ "links": {"about": ["AREA-feynman"]}
+},
+"DEC-003": {
+ "title": "Split each batch over the cores in the experiment's code",
+ "status": "accepted",
+ "by": "agent",
+ "asked": "no",
+ "date": "2026-12-22",
+ "context": "The user wanted all cores used, but AxonML's row splitting kept only 1.28 of 4 busy.",
+ "decision": "Each thread handles part of the batch; gradients are combined, weighted by row count.",
+ "alternatives": [
+  "Rely on the library's threads: 6.1 s per epoch against 6.0 s on one",
+  "Change the library: outside the task"
+ ],
+ "consequences": "2.3 s per epoch. The code lives in the experiment (src/parallel.rs), so other users of AxonML do not gain.",
+ "links": {"evidence": ["EXP-003"], "about": ["AREA-feynman"]}
+},
+"DEC-004": {
+ "title": "Build the dataset from Zenodo record 21390410 and do not commit it",
+ "status": "accepted",
+ "by": "agent",
+ "asked": "no",
+ "date": "2026-12-22",
+ "context": "The experiment needs the I.9.18 table; its licence is CC-BY-4.0.",
+ "decision": "A script downloads it and checks a pinned sha256.",
+ "alternatives": ["Commit the data: makes the repository larger"],
+ "consequences": "A new clone needs a download before training.",
+ "links": {"about": ["AREA-feynman"]}
+},
+"DEC-005": {
+ "title": "Commit the run folders",
+ "status": "accepted",
+ "by": "user",
+ "asked": "directed",
+ "date": "2026-12-22",
+ "context": "The brief required logs, checkpoints and reports to be kept.",
+ "decision": "runs/ is committed, checkpoints included.",
+ "consequences": "The repository grows with every run.",
+ "links": {"about": ["AREA-feynman"]}
+},
+"DEC-006": {
+ "title": "Train for 400 epochs",
+ "status": "accepted",
+ "by": "user",
+ "asked": "directed",
+ "date": "2026-12-22",
+ "context": "All 200-epoch runs had their best epoch at the end.",
+ "decision": "Repeat the three seeds with 400 epochs.",
+ "consequences": "Test MAE is 31 to 40 percent lower. The test set has been used twice for this question.",
+ "links": {"evidence": ["EXP-002"], "about": ["AREA-feynman"]}
+},
+"DEC-007": {
+ "title": "Do not commit while training runs are in progress",
+ "status": "accepted",
+ "by": "agent",
+ "asked": "no",
+ "date": "2026-12-22",
+ "context": "Each run records the code revision it started from.",
+ "decision": "Commits wait until all runs of a comparison are finished.",
+ "alternatives": ["Commit at once: runs of one comparison would name different revisions"],
+ "consequences": "Comparable runs, later commits.",
+ "links": {"about": ["AREA-feynman"]}
+},
+"DEC-008": {
+ "title": "Write study notes in mydoc/",
+ "status": "accepted",
+ "by": "user",
+ "asked": "directed",
+ "date": "2026-12-23",
+ "context": "The user knows Python and wants to understand the performance settings and network training.",
+ "decision": "mydoc/perf_knobs.md and mydoc/dl_tutorial.md, separate from the published docs.",
+ "consequences": "Reading the code for these notes uncovered most of the recorded defects.",
+ "links": {"evidence": ["C-375fcb1", "C-d3c684b"], "about": ["AREA-notes"]}
+},
+"DEC-009": {
+ "title": "Work on branch dev/01_iteration",
+ "status": "accepted",
+ "by": "user",
+ "asked": "directed",
+ "date": "2026-12-23",
+ "context": "Work so far was on claude/eloquent-mayer-f5zjz1.",
+ "decision": "New branch from there; all further work happens on it.",
+ "consequences": "CI does not run on this branch."
+},
+"DEC-010": {
+ "title": "Keep project state in JSON files with a command line",
+ "status": "accepted",
+ "by": "user",
+ "asked": "directed",
+ "date": "2026-12-23",
+ "context": "Agents spend many tokens reading files to find out where things stand.",
+ "decision": "Defects, state, decisions, ledger and plan in docs/trackers, read through a Python tool in scripts/.",
+ "consequences": "Every change of state must go through the tool to stay true.",
+ "links": {"about": ["AREA-trackers"]}
+},
+"DEC-011": {
+ "title": "Tracker design: three extra files, links stored once, no dependencies",
+ "status": "accepted",
+ "by": "agent",
+ "asked": "no",
+ "date": "2026-12-23",
+ "context": "The user asked for the format to be worked out, extra files included.",
+ "decision": "Add CODEMAP, RUNBOOK and EXPERIMENTS. Store each link on one side. Use only the Python standard library.",
+ "alternatives": [
+  "SQLite: compact, but no readable diffs",
+  "Files for risks, questions, handoff: covered by existing types",
+  "pydantic, click: nice, but an install step before every use"
+ ],
+ "consequences": "Works in a fresh clone with Python 3.10 or later. The schema lives in code, FORMAT.md describes it.",
+ "links": {"about": ["AREA-trackers"]}
+},
+"DEC-012": {
+ "title": "The ledger starts at the oldest commit of this clone",
+ "status": "accepted",
+ "by": "agent",
+ "asked": "no",
+ "date": "2026-12-23",
+ "context": "The clone is shallow: it holds 56 of 346 commits.",
+ "decision": "Record the 56 commits from 2026-06-06 on.",
+ "alternatives": ["All 346 commits: 603 KB instead of 75 KB, measured"],
+ "consequences": "Questions about older history need a full clone; `ledger sync --git DIR` adds it from one.",
+ "links": {"about": ["AREA-trackers"]}
+},
+"DEC-013": {
+ "title": "Should the library defects be fixed, and which first?",
+ "status": "pending",
+ "by": "user",
+ "asked": "waiting",
+ "date": "2026-12-23",
+ "context": "60 defects are recorded and none is fixed; the work so far only read and used the library.",
+ "question": "May library code change on this branch, and in what order?",
+ "options": [
+  "Fix the serious ones in training code first",
+  "Fix everything in the plan",
+  "Report them upstream and change nothing",
+  "Only keep the list"
+ ],
+ "recommend": "Start with the serious ones in training code: small fixes with tests, in the code that every training run uses."
+},
+"DEC-014": {
+ "title": "Should a pull request be opened?",
+ "status": "pending",
+ "by": "user",
+ "asked": "waiting",
+ "date": "2026-12-23",
+ "context": "Nothing has been merged into main. Pull requests to main are what triggers CI.",
+ "question": "Open one from dev/01_iteration, and to which repository?",
+ "options": ["Not yet", "Into main of this fork", "To the upstream project"],
+ "recommend": "Into main of this fork, once the trackers are reviewed: it would run CI for the first time."
+},
+"DEC-015": {
+ "title": "Should a root CLAUDE.md point agents at the trackers?",
+ "status": "pending",
+ "by": "user",
+ "asked": "waiting",
+ "date": "2026-12-23",
+ "context": "A new agent session does not know that scripts/trk.py exists.",
+ "question": "Add a short CLAUDE.md?",
+ "options": ["Yes, with the proposed text", "No"],
+ "recommend": "Yes: without it, agents will not find the tool.",
+ "links": {"about": ["AREA-trackers"]}
+},
+"DEC-016": {
+ "title": "Is docs/trackers the right folder name?",
+ "status": "pending",
+ "by": "user",
+ "asked": "waiting",
+ "date": "2026-12-23",
+ "context": "The request named both docs/trackers and docs/tracker.",
+ "question": "Keep docs/trackers?",
+ "options": ["docs/trackers, as built", "docs/tracker"],
+ "recommend": "Keep docs/trackers. The tool looks for that name, so a change means one line in store.py.",
+ "links": {"about": ["AREA-trackers"]}
+},
+"DEC-017": {
+ "title": "May the trackers be published with the documentation site?",
+ "status": "pending",
+ "by": "user",
+ "asked": "waiting",
+ "date": "2026-12-23",
+ "context": "docs/ is published to GitHub Pages when main changes. The site copies the JSON files as they are.",
+ "question": "Exclude docs/trackers from the site?",
+ "options": ["Exclude it: one line in docs/_config.yml", "Publish it"],
+ "recommend": "Exclude it. The repository is public anyway, but an internal list does not belong on the documentation site.",
+ "links": {"about": ["AREA-docs"]}
+}
+}
+}
