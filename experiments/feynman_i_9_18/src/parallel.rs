@@ -1,7 +1,7 @@
 //! One training gradient computed on all cores.
 //!
-//! AxonML's kernels do not split matrices as small as 128x48, so the split is
-//! made one level up: each thread runs a replica of the model on its share of
+//! AxonML does split the 128x48x48 multiplies across threads, but the pieces are
+//! too small for that to pay off, so the split is made one level up: each thread runs a replica of the model on its share of
 //! the batch, and the shard gradients are combined weighted by row count. That
 //! is the full-batch mean gradient, up to floating-point rounding.
 

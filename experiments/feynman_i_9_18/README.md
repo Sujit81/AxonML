@@ -61,7 +61,8 @@ JSONL logger, and multicore training.
 All detected cores are used by default (`--threads 0`). There is no OpenBLAS:
 AxonML's matrix multiply is the `matrixmultiply` crate, and
 `MATMUL_NUM_THREADS` is set to match. Those kernel threads do not help at this
-size (4 threads kept 1.28 cores busy and were slightly slower), so
+size, and neither does AxonML's own row splitting, which the hidden layers
+do trigger (4 threads kept 1.28 cores busy and were slightly slower), so
 `src/parallel.rs` splits each batch across cores and combines the gradients,
 weighted by row count. On 4 cores an epoch takes about 2.3 s against 6.0 s on
 one. Results are reproducible for a fixed thread count; a different count
@@ -102,3 +103,25 @@ Errors are in y units.
   so the model is still limited by the epoch budget.
 - The largest single error is about 2e-3 to 4e-3, far above the MAE.
 - A run takes 7 to 10 minutes on 4 cores.
+
+## Results (400 epochs)
+
+Same three seeds, split and settings, with `--epochs 400` (patience 80, 250,000
+steps), code `c2d33d2`. The source was the same as for the 200-epoch runs apart
+from the README and the report tool.
+
+| Seed | Best epoch | Val MAE | Val RMSE | Val R² | Val MAPE % | Test MAE | Test R² | Test MAPE % |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 399 | 2.24e-5 | 4.19e-5 | 0.99999988 | 0.0077 | 2.30e-5 | 0.99999978 | 0.0078 |
+| 2 | 399 | 2.83e-5 | 5.21e-5 | 0.99999982 | 0.0097 | 2.91e-5 | 0.99999980 | 0.0098 |
+| 3 | 399 | 2.65e-5 | 4.78e-5 | 0.99999985 | 0.0092 | 2.73e-5 | 0.99999982 | 0.0093 |
+
+- Doubling the epochs cut test MAE by about 30 to 40%: seed 1 from 3.81e-5 to
+  2.30e-5, seed 2 from 4.19e-5 to 2.91e-5, seed 3 from 4.00e-5 to 2.73e-5.
+- The acceptance checks still pass on all three.
+- The best epoch is 399 of 400, so the error was still falling as the schedule
+  ended. Early stopping did not trigger.
+- The largest single test error did not improve for any seed (seed 1: 4.3e-3 against 4.0e-3 at
+  200 epochs), and seed 1's test RMSE improved much less than its MAE.
+- This is a second look at the test part for the same question (how long to
+  train). Do not pick further settings from these test figures.

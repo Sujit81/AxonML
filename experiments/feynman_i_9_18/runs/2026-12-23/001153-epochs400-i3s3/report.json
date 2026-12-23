@@ -1,0 +1,149 @@
+{
+ "run": "001153-epochs400-i3s3",
+ "status": "completed",
+ "objective": "400 epochs instead of 200, seed 3 of 3: measure the accuracy the 200-epoch budget leaves behind.",
+ "run_config": {
+  "code_revision": "c2d33d2750f64a6aa2fc76f69aa91f6f4bf0b8ca",
+  "config": {
+   "batch": 128,
+   "beta1": 0.8999999761581421,
+   "beta2": 0.9900000095367432,
+   "clip_norm": 1.0,
+   "data": "dataset/feynman_i_9_18.csv",
+   "epochs": 400,
+   "eps": 9.99999993922529e-09,
+   "eval_batch": 2048,
+   "hidden_layers": 8,
+   "init_seed": 3,
+   "lr": 0.0010000000474974513,
+   "objective": "400 epochs instead of 200, seed 3 of 3: measure the accuracy the 200-epoch budget leaves behind.",
+   "patience": 0,
+   "queue_depth": 4,
+   "runs_dir": "runs",
+   "shuffle_seed": 3,
+   "split_seed": 20261220,
+   "tag": "epochs400",
+   "test_rows": 10000,
+   "threads": 4,
+   "train_rows": 80000,
+   "val_rows": 10000,
+   "warmup_steps": 500,
+   "weight_decay": 0.009999999776482582,
+   "width": 48
+  },
+  "data_sha256": "f7177308f302b58b3ea8cef1ec89fd61a471f8c17c1d7d19d12b1697981ec944",
+  "detected_cores": 4,
+  "framework": "AxonML",
+  "input_shape": [
+   9
+  ],
+  "max_steps": 250000,
+  "objective": "400 epochs instead of 200, seed 3 of 3: measure the accuracy the 200-epoch budget leaves behind.",
+  "parameter_count": 16993,
+  "patience": 80,
+  "scaler": {
+   "features": 9,
+   "ln_y_max": 0.642503268051214,
+   "ln_y_min": -2.860394735070214,
+   "x_max": [
+    1.9999950263303012,
+    1.9999987893341538,
+    1.9999835089379872,
+    3.999996892479132,
+    1.9999978636861098,
+    3.999973690641884,
+    1.999968522603136,
+    3.9999804981543043,
+    1.9999802385275742
+   ],
+   "x_min": [
+    1.0000063089937425,
+    1.0000073054612582,
+    1.000017221788459,
+    3.000026402775021,
+    1.0000101265660388,
+    3.0000034251363807,
+    1.0000063437419437,
+    3.0000013351795864,
+    1.000005442659567
+   ]
+  },
+  "steps_per_epoch": 625,
+  "train_mean_y": 0.28587009713805844,
+  "y_unit": "y_units (dimensionless)"
+ },
+ "epochs_logged": 400,
+ "seconds": 1202.660967811,
+ "final": {
+  "acceptance": {
+   "good_at_200_epochs": true,
+   "objective_met": true,
+   "test_val_mae_ratio": 1.0299110798419053,
+   "test_val_mae_ratio_ok": true,
+   "val_train_mae_ratio": 0.9948925195505925,
+   "val_train_mae_ratio_ok": true
+  },
+  "base_lr": 0.0010000000474974513,
+  "batch": 128,
+  "best_epoch": 399,
+  "epochs_run": 400,
+  "steps": 250000,
+  "stop_reason": "max_epochs",
+  "test": {
+   "mae": 2.7329618265514254e-05,
+   "mae_over_mean_predictor": 0.0002878054961062309,
+   "mape": 0.009337242984956131,
+   "max_abs_error": 0.0026778656768340348,
+   "mse_scaled": 5.821765777587988e-09,
+   "r2": 0.9999998193835973,
+   "rmse": 5.288693136859531e-05
+  },
+  "train": {
+   "mae": 2.6672128190763978e-05,
+   "mae_over_mean_predictor": 0.000282364321970096,
+   "mape": 0.009194309827219289,
+   "max_abs_error": 0.007783826222094614,
+   "mse_scaled": 5.466346972605836e-09,
+   "r2": 0.9999998070596925,
+   "rmse": 5.4035368990043165e-05
+  },
+  "val": {
+   "mae": 2.6535900817485563e-05,
+   "mae_over_mean_predictor": 0.0002811368608277612,
+   "mape": 0.009175529816550686,
+   "max_abs_error": 0.0015677276254600914,
+   "mse_scaled": 5.446587325909849e-09,
+   "r2": 0.9999998498753471,
+   "rmse": 4.7807959201221745e-05
+  }
+ },
+ "best_epoch": {
+  "epoch": 399,
+  "lr": 1.5497208849524213e-08,
+  "train": {
+   "mae": 2.6672128190763978e-05,
+   "mae_over_mean_predictor": 0.000282364321970096,
+   "mape": 0.009194309827219289,
+   "max_abs_error": 0.007783826222094614,
+   "mse_scaled": 5.466346972605836e-09,
+   "r2": 0.9999998070596925,
+   "rmse": 5.4035368990043165e-05
+  },
+  "val": {
+   "mae": 2.6535900817485563e-05,
+   "mae_over_mean_predictor": 0.0002811368608277612,
+   "mape": 0.009175529816550686,
+   "max_abs_error": 0.0015677276254600914,
+   "mse_scaled": 5.446587325909849e-09,
+   "r2": 0.9999998498753471,
+   "rmse": 4.7807959201221745e-05
+  },
+  "gap_mae": -1.3622737327841523e-07
+ },
+ "grad": {
+  "norm_mean_first_epoch": 0.05229745171442628,
+  "norm_mean_last_epoch": 1.921435095719062e-05,
+  "norm_max": 0.5068901777267456,
+  "clipped_fraction_mean": 0.0
+ }
+}
