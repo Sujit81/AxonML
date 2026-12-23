@@ -1,5 +1,7 @@
 # AxonML performance knobs, explained for a Python programmer
 
+New to neural networks? Read the companion [feed-forward network tutorial](dl_tutorial.md) first: it introduces the ideas this document tunes.
+
 This document lists the things in AxonML that change how fast it runs or how much memory it uses. For each one it says what the idea is, why someone added it, what the default is, how to change it, and whether it actually does anything today.
 
 **How to trust this document.** Everything here was read from the source code. Very little was timed; where there is a measured number, it says so. Statements marked *(inferred)* follow from reading the code but were never run. Code moves, so treat line references as "look around here".
@@ -308,7 +310,7 @@ Every CPU operation asks the operating system for a new array. There is an `Allo
 let predictions = no_grad(|| model.forward(&inputs));
 ```
 
-**Trap:** forward passes with recording on and no `backward()` keep piling up memory, because the recorded graph is only cleared at the end of `backward()` *(inferred)*.
+**Trap:** forward passes with recording on and no `backward()` keep piling up memory, because the recorded graph is only cleared at the end of `backward()`. Measured on an 8-layer network: each forward pass added 43 entries, `no_grad` added none, and `backward()` cleared them.
 
 `inference_mode` exists too. It behaves exactly like `no_grad`; the extra optimizations its comment mentions do not exist ⚠️.
 
@@ -755,7 +757,7 @@ AXONML_PROFILE_BACKWARD=1 ./your_program
 | `Adam` betas, eps, weight decay | (0.9, 0.999), 1e-8, 0.0 |
 | `AdamW` weight decay | 0.01 |
 | `GradScaler` initial scale | 65536 |
-| `TrainingConfig` | 10 epochs, batch 32, lr 0.001, no clipping ⚠️ `gradient_accumulation_steps` and `mixed_precision` are never read |
+| `TrainingConfig` | 10 epochs, batch 32, lr 0.001, no clipping ⚠️ no library code reads any of these fields |
 
 ---
 

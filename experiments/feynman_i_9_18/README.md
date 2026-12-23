@@ -121,7 +121,8 @@ from the README and the report tool.
 - The acceptance checks still pass on all three.
 - The best epoch is 399 of 400, so the error was still falling as the schedule
   ended. Early stopping did not trigger.
-- The largest single test error did not improve for any seed (seed 1: 4.3e-3 against 4.0e-3 at
-  200 epochs), and seed 1's test RMSE improved much less than its MAE.
+- The largest single test error did not improve for any seed (seed 1: 4.3e-3
+  against 4.0e-3 at 200 epochs), and seed 1's test RMSE improved much less
+  than its MAE.
 - This is a second look at the test part for the same question (how long to
   train). Do not pick further settings from these test figures.
