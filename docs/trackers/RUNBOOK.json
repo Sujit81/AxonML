@@ -108,7 +108,7 @@
  "run": "python3 -m unittest discover -s scripts/tracker/tests",
  "status": "verified",
  "checked": "2026-12-23",
- "result": "35 passed",
+ "result": "40 passed",
  "took": "2 s",
  "note": "Not covered by CI.",
  "links": {"about": ["AREA-trackers"]}

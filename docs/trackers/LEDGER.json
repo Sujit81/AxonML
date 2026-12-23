@@ -7978,6 +7978,48 @@
   "A +422 -0 scripts/tracker/tests/test_tracker.py",
   "A +16 -0 scripts/trk.py"
  ]
+},
+"C-2f06778": {
+ "date": "2026-12-23T02:52Z",
+ "author": "Claude",
+ "subject": "trackers: record the full history and close the guide's four errors",
+ "coauthors": ["Claude Sonnet 5.6"],
+ "add": 7005,
+ "del": 4,
+ "files": [
+  "M +12 -0 docs/trackers/DECISIONS.json",
+  "M +4 -2 docs/trackers/DEFECTS.json",
+  "M +6979 -0 docs/trackers/LEDGER.json",
+  "M +4 -2 docs/trackers/PLAN.json",
+  "M +6 -0 docs/trackers/STATE.json"
+ ]
+},
+"C-aeab2ac": {
+ "date": "2026-12-23T03:16Z",
+ "author": "Claude",
+ "subject": "workflow: add agent instructions, roles and research and review trackers",
+ "body": "AGENTS.md holds the workflow and tracker guide; CLAUDE.md includes it and\ngives the Claude Code roles, which .claude/agents/ defines. Analysis documents\ngo in docs/analysis/. The tracker gains RESEARCH and REVIEWS records and a\nstage on tasks, and brief shows work in progress.",
+ "coauthors": ["Claude Sonnet 5.6"],
+ "add": 448,
+ "del": 4,
+ "files": [
+  "A +26 -0 .claude/agents/coder.md",
+  "A +19 -0 .claude/agents/ops.md",
+  "A +26 -0 .claude/agents/research.md",
+  "A +27 -0 .claude/agents/reviewer.md",
+  "A +27 -0 .claude/agents/tracker-writer.md",
+  "M +4 -2 .gitignore",
+  "A +128 -0 AGENTS.md",
+  "A +21 -0 CLAUDE.md",
+  "A +40 -0 docs/analysis/README.md",
+  "M +33 -1 docs/trackers/FORMAT.md",
+  "A +6 -0 docs/trackers/RESEARCH.json",
+  "A +6 -0 docs/trackers/REVIEWS.json",
+  "M +6 -0 scripts/tracker/check.py",
+  "M +6 -1 scripts/tracker/cli.py",
+  "M +38 -0 scripts/tracker/schema.py",
+  "M +35 -0 scripts/tracker/tests/test_tracker.py"
+ ]
 }
 }
 }

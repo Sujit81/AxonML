@@ -274,7 +274,7 @@
  "size": "S",
  "area": "AREA-autograd",
  "accept": ["a test fails before and passes after", "existing callers still pass"],
- "note": "May change a public signature; decide between Result and panic first.",
+ "note": "May change a public signature; decide between Result and panic first. Suggested first trial of the workflow.",
  "links": {"part_of": ["MS-002"], "fixes": ["DEF-008", "DEF-009"], "implements": ["REQ-008"]}
 },
 "T-009": {
@@ -868,13 +868,15 @@
 },
 "T-066": {
  "title": "Point new sessions at the trackers",
- "status": "proposed",
+ "status": "done",
  "aspect": "process",
  "priority": "p1",
  "size": "S",
  "area": "AREA-trackers",
  "accept": ["a root CLAUDE.md names scripts/trk.py brief"],
- "links": {"part_of": ["MS-010"], "blocked_by": ["DEC-015"], "mitigates": ["RISK-004"]}
+ "proof": "CLAUDE.md includes AGENTS.md, which starts with scripts/trk.py brief",
+ "closed": "2026-12-23",
+ "links": {"part_of": ["MS-010"], "blocked_by": ["DEC-015"], "mitigates": ["RISK-004"], "evidence": ["C-aeab2ac"]}
 },
 "T-067": {
  "title": "Settle the folder name",
@@ -905,6 +907,15 @@
  "area": "AREA-feynman",
  "accept": ["new split seed chosen before training", "test part scored once"],
  "links": {"part_of": ["MS-011"], "mitigates": ["RISK-005"]}
+},
+"T-070": {
+ "title": "Build the agent workflow files",
+ "status": "done",
+ "aspect": "process",
+ "priority": "p1",
+ "accept": ["AGENTS.md, CLAUDE.md, the five agent roles, docs/analysis and the RESEARCH and REVIEWS trackers exist"],
+ "proof": "AGENTS.md, CLAUDE.md, .claude/agents/, docs/analysis/, docs/trackers/RESEARCH.json and REVIEWS.json",
+ "links": {"part_of": ["MS-010"], "evidence": ["C-aeab2ac"]}
 },
 "RISK-001": {
  "title": "Fixes change results that people already rely on",

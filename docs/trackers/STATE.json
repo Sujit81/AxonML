@@ -8,15 +8,17 @@
  "purpose": "Deep-learning framework in pure Rust, close to PyTorch in its interface; 24 crates, CPU by default, GPU behind features",
  "version": "0.7.0",
  "branch": "dev/01_iteration, from claude/eloquent-mayer-f5zjz1; not merged, no pull request",
- "phase": "Understanding done, fixes not approved yet",
+ "phase": "Workflow set up; no unit has been run through it yet",
  "headline": "It builds cleanly and 1717 tests pass, but several training, LLM and CLI features silently do the wrong thing. Check `ls def --area X` before relying on one.",
  "focus": "Waiting for the user's answers: see `ls dec --status pending`",
  "rules": [
   "The repository is public: no secrets, email addresses, personal data or names of private repositories.",
-  "Fixing library defects is not approved yet (DEC-013). Open a pull request only when asked.",
   "Tasks marked proposed are the agent's suggestions, not the user's plan.",
   "Write trackers only through scripts/trk.py; run `validate` before each commit and `ledger sync` when starting.",
-  "Do not commit code while training runs are in progress (DEC-007)."
+  "Do not commit code while training runs are in progress (DEC-007).",
+  "Fixing library defects is not approved yet (DEC-013).",
+  "No pull requests; all work stays on dev/01_iteration",
+  "Follow the workflow in AGENTS.md"
  ],
  "watch": [
   "Train with --release.",
@@ -85,6 +87,12 @@
  "kind": "docs",
  "text": "Four wrong passages in mydoc/perf_knobs.md corrected (DEF-058 fixed). Ledger now holds the full history.",
  "links": {"evidence": ["C-350560e"]}
+},
+"ST-011": {
+ "date": "2026-12-23",
+ "kind": "process",
+ "text": "Workflow files built: AGENTS.md, CLAUDE.md, five agents in .claude/agents, docs/analysis, RESEARCH and REVIEWS trackers. No unit has been run through it yet.",
+ "links": {"evidence": ["C-aeab2ac"]}
 }
 }
 }

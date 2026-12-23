@@ -137,7 +137,7 @@
 },
 "DEC-012": {
  "title": "The ledger starts at the oldest commit of this clone",
- "status": "accepted",
+ "status": "superseded",
  "by": "agent",
  "asked": "no",
  "date": "2026-12-23",
@@ -145,6 +145,7 @@
  "decision": "Record the 56 commits from 2026-06-06 on.",
  "alternatives": ["All 346 commits: 603 KB instead of 75 KB, measured"],
  "consequences": "Questions about older history need a full clone; `ledger sync --git DIR` adds it from one.",
+ "closed": "2026-12-23",
  "links": {"about": ["AREA-trackers"]}
 },
 "DEC-013": {
@@ -165,25 +166,23 @@
 },
 "DEC-014": {
  "title": "Should a pull request be opened?",
- "status": "pending",
+ "status": "accepted",
  "by": "user",
- "asked": "waiting",
+ "asked": "before",
  "date": "2026-12-23",
  "context": "Nothing has been merged into main. Pull requests to main are what triggers CI.",
- "question": "Open one from dev/01_iteration, and to which repository?",
- "options": ["Not yet", "Into main of this fork", "To the upstream project"],
- "recommend": "Into main of this fork, once the trackers are reviewed: it would run CI for the first time."
+ "decision": "No pull requests; all work stays on dev/01_iteration.",
+ "closed": "2026-12-23"
 },
 "DEC-015": {
  "title": "Should a root CLAUDE.md point agents at the trackers?",
- "status": "pending",
+ "status": "accepted",
  "by": "user",
- "asked": "waiting",
+ "asked": "before",
  "date": "2026-12-23",
  "context": "A new agent session does not know that scripts/trk.py exists.",
- "question": "Add a short CLAUDE.md?",
- "options": ["Yes, with the proposed text", "No"],
- "recommend": "Yes: without it, agents will not find the tool.",
+ "decision": "Yes: a root CLAUDE.md together with AGENTS.md, the two kept in step (CLAUDE.md includes AGENTS.md) and changed only when the user asks.",
+ "closed": "2026-12-23",
  "links": {"about": ["AREA-trackers"]}
 },
 "DEC-016": {
@@ -220,7 +219,36 @@
  "decision": "Fetched the whole history and recorded every commit.",
  "alternatives": ["Keep only the latest commits: smaller file, but older files would show no history"],
  "consequences": "LEDGER.json is about 600 KB; queries go through the CLI, so agent output stays small.",
- "links": {"evidence": ["C-350560e"]}
+ "links": {"supersedes": ["DEC-012"], "evidence": ["C-350560e"]}
+},
+"DEC-019": {
+ "title": "Agent workflow roles and the models that fill them",
+ "status": "accepted",
+ "by": "user",
+ "asked": "before",
+ "date": "2026-12-23",
+ "context": "The workflow gives each kind of work its own agent role.",
+ "decision": "Research Opus 5.6 xhigh; Coder Sonnet 5.6 xhigh; Reviewer Opus 5.6 high; tracker writer Sonnet 5.6 medium; ops Haiku 5.5 medium or high. Codex equivalents: GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna. Roles are persistent. Git push needs no agent."
+},
+"DEC-020": {
+ "title": "Workflow defaults: approval, full chain, automatic push, review rounds and tests",
+ "status": "accepted",
+ "by": "user",
+ "asked": "before",
+ "date": "2026-12-23",
+ "context": "The agent proposed six defaults for the workflow and the user accepted them.",
+ "decision": "Research writes an analysis doc per unit; the user approves only a real choice; any behaviour change gets the full chain; a reviewed unit is pushed automatically; reviewer disagreements go to the user after two rounds; full workspace tests once before push, CI left as is.",
+ "consequences": "The workflow stays flexible: the user's words win and checks never block."
+},
+"DEC-021": {
+ "title": "The main chat writes one-line tracker changes; the tracker writer records finished units",
+ "status": "accepted",
+ "by": "agent",
+ "asked": "no",
+ "date": "2026-12-23",
+ "context": "Tracker writes happen both during a unit and after it.",
+ "decision": "During a unit the main chat creates the task and changes its stage; the delegated tracker writer records the finished unit.",
+ "consequences": "Briefing an agent costs more than one command, so one-line writes are not delegated."
 }
 }
 }
